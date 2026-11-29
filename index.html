@@ -444,6 +444,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .checkout-form .agree{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-mute);cursor:pointer}
 .checkout-form .agree input{margin-top:2px;accent-color:var(--accent)}
 .checkout-form .agree a{color:var(--accent)}
+.checkout-form .mil-check{padding:10px 12px;border:1px solid rgba(250,204,21,.3);border-radius:var(--radius-sm);background:rgba(250,204,21,.06)}
+.checkout-form .mil-check input{accent-color:#facc15}
 .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .cart-total .lbl{color:var(--text-mute);font-size:15px}
 .cart-total .sum{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:#fff}
@@ -500,6 +502,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <li><a href="#materials">Матеріали</a></li>
         <li><a href="#footer">Доставка</a></li>
         <li><a href="#trust">Про нас</a></li>
+        <li><a href="opt/">Опт · ЗСУ</a></li>
       </ul>
       <div class="nav-right">
         <button class="cart-btn" id="cartBtn" aria-label="Відкрити кошик">
@@ -765,6 +768,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <ul>
           <li><a href="#guide">Гід покупця</a></li>
           <li><a href="blog/">Блог</a></li>
+          <li><a href="opt/">Опт і спецціни для ЗСУ</a></li>
           <li><a href="#materials">Порівняння матеріалів</a></li>
           <li><a href="#trust">Відгуки</a></li>
           <li><a href="oferta/#dostavka">Доставка й оплата</a></li>
@@ -835,6 +839,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <label for="coComment">Коментар до замовлення <span class="optional">(необов'язково)</span></label>
         <textarea id="coComment" placeholder="Побажання щодо доставки, часу тощо" rows="2"></textarea>
       </div>
+      <label class="agree mil-check">
+        <input type="checkbox" id="coMilitary">
+        <span>Я військовий / волонтер — хочу <a href="opt/#zsu" target="_blank" rel="noopener">спеціальну ціну</a>. Менеджер підтвердить статус у Telegram і перерахує замовлення.</span>
+      </label>
       <label class="agree">
         <input type="checkbox" id="coAgree">
         <span>Погоджуюсь з <a href="oferta/" target="_blank" rel="noopener">умовами публічної оферти</a></span>
@@ -1183,6 +1191,7 @@ $('#checkoutBtn').addEventListener('click', async ()=>{
   const branch = $('#coBranch').value.trim();
   const comment = $('#coComment').value.trim();
   const agree = $('#coAgree').checked;
+  const military = $('#coMilitary').checked;
 
   let valid = true;
   setFieldError('coName','errName', name ? '' : "Вкажіть ім'я та прізвище"); if(!name) valid=false;
@@ -1198,7 +1207,7 @@ $('#checkoutBtn').addEventListener('click', async ()=>{
     const up = unitPrice(i.price, totalQty);
     return `• ${i.name} — ${i.qty} шт × ${up} грн = ${i.qty*up} грн`;
   }).join('\n');
-  const text = `Нове замовлення NYTKA\n\nІм'я: ${name}\nТелефон: ${phone}\nДоставка: ${carrier}, м. ${city}, відділення №${branch}${comment ? `\nКоментар: ${comment}` : ''}\n\n${itemsList}\n\nРазом: ${total} грн`;
+  const text = `Нове замовлення NYTKA\n\nІм'я: ${name}\nТелефон: ${phone}\nДоставка: ${carrier}, м. ${city}, відділення №${branch}${comment ? `\nКоментар: ${comment}` : ''}${military ? `\n🎖 Військовий / волонтер — запросити підтвердження статусу та запропонувати спецціну` : ''}\n\n${itemsList}\n\nРазом: ${total} грн`;
   const contents = ttContents(cart);
 
   await ttIdentifyByPhone(phone);
@@ -1214,7 +1223,7 @@ $('#checkoutBtn').addEventListener('click', async ()=>{
     }
     alert("Дякуємо за замовлення! Менеджер зв'яжеться з вами найближчим часом.");
     cart = []; saveCart(); updateCart(); closeCart();
-    $('#coName').value=''; $('#coPhone').value=''; $('#coCity').value=''; $('#coBranch').value=''; $('#coComment').value=''; $('#coAgree').checked=false;
+    $('#coName').value=''; $('#coPhone').value=''; $('#coCity').value=''; $('#coBranch').value=''; $('#coComment').value=''; $('#coAgree').checked=false; $('#coMilitary').checked=false;
   }catch(err){
     alert('Не вдалося відправити замовлення. Спробуйте ще раз або зателефонуйте нам.');
   }finally{
