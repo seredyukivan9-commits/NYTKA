@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- TikTok Pixel Code Start -->
 <script>
 !function (w, d, t) {
@@ -22,8 +24,6 @@ ttq.track('ViewContent', {
 });
 </script>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
 <link rel="apple-touch-icon" href="../images/favicon-192.png">
@@ -40,6 +40,8 @@ ttq.track('ViewContent', {
 <meta property="og:description" content="Філамент PLA для 3D-принтера: точність ±0.02 мм, легкий друк, чисті кольори. Ціна від 350 грн, доставка за 1-2 дні.">
 <meta property="og:url" content="https://www.nytka.store/pla-filament/">
 <meta property="og:image" content="https://www.nytka.store/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,12 +68,12 @@ ttq.track('ViewContent', {
         "@type": "Product", "name": "PLA+ 1.75мм — Чорний", "sku": "FL-PLA-BLK",
         "image": "https://www.nytka.store/images/products/pla-blk.jpg",
         "brand": {"@type":"Brand","name":"NYTKA"},
-        "offers": {"@type":"Offer","price":"350","priceCurrency":"UAH","availability":"https://schema.org/OutOfStock","url":"https://www.nytka.store/?filter=PLA"} } },
+        "offers": {"@type":"Offer","price":"350","priceCurrency":"UAH","itemCondition":"https://schema.org/NewCondition","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"UA","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility"},"availability":"https://schema.org/OutOfStock","url":"https://www.nytka.store/?filter=PLA"} } },
     { "@type": "ListItem", "position": 2, "item": {
         "@type": "Product", "name": "PLA Silk 1.75мм — Золотий", "sku": "FL-PLA-GLD",
         "image": "https://www.nytka.store/images/products/pla-gld.jpg",
         "brand": {"@type":"Brand","name":"NYTKA"},
-        "offers": {"@type":"Offer","price":"410","priceCurrency":"UAH","availability":"https://schema.org/OutOfStock","url":"https://www.nytka.store/?filter=PLA"} } }
+        "offers": {"@type":"Offer","price":"410","priceCurrency":"UAH","itemCondition":"https://schema.org/NewCondition","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"UA","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility"},"availability":"https://schema.org/OutOfStock","url":"https://www.nytka.store/?filter=PLA"} } }
   ]
 }
 </script>
@@ -122,13 +124,43 @@ p{color:var(--text-soft, #E5E5E5);margin-bottom:14px}
 .faq-item{margin-bottom:18px}
 .faq-item h3{font-size:16px;margin-bottom:6px}
 footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:var(--text-mute)}
+.site-head{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.site-head .container{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.head-nav{display:flex;align-items:center;gap:22px;font-size:14px}
+.head-nav a{color:var(--text-mute)}
+.head-nav a:hover,.head-nav a[aria-current]{color:#fff}
+.head-nav .btn{padding:9px 16px;font-size:14px;color:#fff}
+.products.shop{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+a.pcard.shop{display:flex;flex-direction:column;padding:0;overflow:hidden;color:#fff;transition:.2s}
+a.pcard.shop:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.18);box-shadow:0 18px 40px -22px rgba(23,105,255,.45)}
+.pcard.shop img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:left center}
+.pcard.shop .pc-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.pcard.shop .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stock{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px}
+.stock.in{background:rgba(34,197,94,.14);color:#4ade80}
+.stock.out{background:rgba(255,255,255,.08);color:var(--text-mute)}
+.site-foot{border-top:1px solid var(--border);padding:36px 0;font-size:14px;color:var(--text-mute)}
+.site-foot .cols{display:flex;flex-wrap:wrap;gap:28px 56px;margin-bottom:22px}
+.site-foot h4{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:10px}
+.site-foot ul{list-style:none;padding:0}
+.site-foot li{margin-bottom:6px}
+.site-foot a{color:var(--text-mute)}
+.site-foot a:hover{color:#fff}
+main ul{padding-left:20px}
+@media(max-width:640px){.head-nav a:not(.btn){display:none}h1{font-size:29px}}
 </style>
 </head>
 <body>
 
-<header>
+<header class="site-head">
   <div class="container">
-    <a href="../" class="logo"><img src="../images/favicon-32.png" alt="NYTKA">NYTKA</a>
+    <a href="../" class="logo"><img src="../images/favicon-32.png" alt="NYTKA" width="32" height="32">NYTKA</a>
+    <nav class="head-nav" aria-label="Головна навігація">
+      <a href="../pla-filament/" aria-current="page">PLA</a>
+      <a href="../petg-filament/">PETG</a>
+      <a href="../blog/">Блог</a>
+      <a href="../#catalog" class="btn">Каталог</a>
+    </nav>
   </div>
 </header>
 
@@ -140,7 +172,7 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
 
 <main class="container">
   <h1>PLA філамент для 3D-принтера</h1>
-  <p class="lead">Найпростіший і найпопулярніший пластик для 3D-друку. Ідеальний вибір, якщо ви тільки починаєте або друкуєте декоративні моделі й прототипи.</p>
+  <p class="lead">PLA пластик 1.75 мм — найпростіший і найпопулярніший філамент для 3D-друку. Ідеальний вибір, якщо ви тільки починаєте або друкуєте декоративні моделі й прототипи.</p>
   <div class="notice">Наразі всі позиції PLA тимчасово відсутні на складі. Асортимент оновлюється — тим часом перегляньте <a href="../petg-filament/">PETG в наявності</a>.</div>
   <a href="../?filter=PLA" class="btn">Переглянути PLA в каталозі →</a>
 
@@ -158,9 +190,9 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
   <p>У каталозі NYTKA представлені класичний PLA+ (посилена формула з кращою ударною міцністю) і PLA Silk із шовковистим глянцевим блиском — обидва з точністю діаметра ±0.02 мм і стабільною екструзією по всій довжині котушки.</p>
 
   <h2>PLA філамент у каталозі NYTKA</h2>
-  <div class="products">
-    <div class="pcard oos"><h3>PLA+ 1.75мм — Чорний</h3><div class="price">Немає в наявності</div></div>
-    <div class="pcard oos"><h3>PLA Silk 1.75мм — Золотий</h3><div class="price">Немає в наявності</div></div>
+  <div class="products shop">
+    <a class="pcard shop oos" href="../?filter=PLA"><img src="../images/products/pla-blk.jpg" alt="PLA філамент 1.75 мм, колір чорний, котушка 1 кг" width="800" height="533" loading="lazy"><div class="pc-body"><h3>PLA+ 1.75мм — Чорний</h3><div class="row"><span class="stock out">Немає в наявності</span></div></div></a>
+    <a class="pcard shop oos" href="../?filter=PLA"><img src="../images/products/pla-gld.jpg" alt="PLA філамент 1.75 мм, колір золотий, котушка 1 кг" width="800" height="533" loading="lazy"><div class="pc-body"><h3>PLA Silk 1.75мм — Золотий</h3><div class="row"><span class="stock out">Немає в наявності</span></div></div></a>
   </div>
   <a href="../?filter=PLA" class="btn">Купити PLA філамент →</a>
 
@@ -176,8 +208,15 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
   </div>
 </main>
 
-<footer>
-  <div class="container">© 2026 NYTKA. <a href="../">На головну</a></div>
+<footer class="site-foot">
+  <div class="container">
+    <div class="cols">
+      <div><h4>Каталог</h4><ul><li><a href="../pla-filament/">PLA філамент</a></li><li><a href="../petg-filament/">PETG філамент</a></li><li><a href="../#catalog">Усі товари</a></li></ul></div>
+      <div><h4>Корисне</h4><ul><li><a href="../blog/petg-vs-pla/">PETG vs PLA</a></li><li><a href="../blog/yak-zberigaty-filament/">Як зберігати філамент</a></li><li><a href="../blog/filament-ne-drukuetsya/">Філамент не друкується</a></li></ul></div>
+      <div><h4>Контакти</h4><ul><li><a href="tel:+380666914733">+38 (066) 691-47-33</a></li><li><a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram @nytkastore</a></li><li><a href="../oferta/#dostavka">Доставка і оплата</a></li></ul></div>
+    </div>
+    © 2026 NYTKA — філамент для 3D-принтера з доставкою по Україні. <a href="../privacy-policy/">Політика конфіденційності</a> · <a href="../oferta/">Публічна оферта</a>
+  </div>
 </footer>
 
 </body>
