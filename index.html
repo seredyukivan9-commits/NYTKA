@@ -1066,15 +1066,12 @@ $('#cartBtn').addEventListener('click', openCart);
 $('#drawerClose').addEventListener('click', closeCart);
 $('#overlay').addEventListener('click', closeCart);
 $('#continueBtn').addEventListener('click', closeCart);
-const TELEGRAM_BOT_TOKEN = '8992591925:AAFKHftgJA61lDRsa2tUU4hS_sK2X-S3x1E';
-const TELEGRAM_CHAT_ID = '508158955';
-
+// Orders go through our serverless function (api/order.js); the bot token lives only in Vercel env vars.
 async function sendOrderToTelegram(text){
-  const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-  const res = await fetch(url, {
+  const res = await fetch('/api/order', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({chat_id: TELEGRAM_CHAT_ID, text})
+    body: JSON.stringify({text})
   });
   if(!res.ok) throw new Error('Telegram request failed');
 }
