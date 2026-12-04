@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1202351485481337');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- TikTok Pixel Code Start -->
@@ -491,6 +506,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1202351485481337&amp;ev=PageView&amp;noscript=1"></noscript>
+
 
 <!-- ============ HEADER ============ -->
 <header class="site-header">
@@ -885,6 +902,11 @@ async function ttIdentifyByPhone(phone){
   if(!window.ttq || !phone) return;
   try{ ttq.identify({ phone_number: await ttSha256(ttNormalizePhone(phone)) }); }catch(e){}
 }
+function fbParams(items, value){
+  return {content_ids: items.map(i=>i.id), content_type: 'product',
+    contents: items.map(i=>({id: i.id, quantity: i.qty})),
+    num_items: items.reduce((s,i)=>s+i.qty,0), value, currency: 'UAH'};
+}
 function ttContents(items){
   return items.map(i=>({content_id:i.id, content_type:'product', content_name:i.name}));
 }
@@ -978,6 +1000,10 @@ function addToCart(id, qty=1){
   if(window.ttq) ttq.track('AddToCart', {
     contents: [{content_id:p.id, content_type:'product', content_name:p.name}],
     value: p.price*qty, currency: 'UAH'
+  });
+  if(window.fbq) fbq('track', 'AddToCart', {
+    content_ids: [p.id], content_name: p.name, content_type: 'product',
+    contents: [{id: p.id, quantity: qty}], value: p.price*qty, currency: 'UAH'
   });
 }
 function changeQty(id, d){
@@ -1209,6 +1235,8 @@ $('#checkoutBtn').addEventListener('click', async ()=>{
 
   await ttIdentifyByPhone(phone);
   if(window.ttq) ttq.track('InitiateCheckout', {contents, value: total, currency: 'UAH'});
+  const fbData = fbParams(cart, total);
+  if(window.fbq) fbq('track', 'InitiateCheckout', fbData);
 
   const btn = $('#checkoutBtn');
   btn.disabled = true; btn.textContent = 'Надсилаємо…';
@@ -1218,6 +1246,7 @@ $('#checkoutBtn').addEventListener('click', async ()=>{
       ttq.track('PlaceAnOrder', {contents, value: total, currency: 'UAH'});
       ttq.track('Purchase', {contents, value: total, currency: 'UAH'});
     }
+    if(window.fbq) fbq('track', 'Purchase', fbData);
     alert("Дякуємо за замовлення! Менеджер зв'яжеться з вами найближчим часом.");
     cart = []; saveCart(); updateCart(); closeCart();
     $('#coName').value=''; $('#coPhone').value=''; $('#coCity').value=''; $('#coBranch').value=''; $('#coComment').value=''; $('#coAgree').checked=false; $('#coMilitary').checked=false;
