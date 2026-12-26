@@ -8,8 +8,8 @@
       <g:id>FL-PLA-BLK</g:id>
       <g:title>PLA+ філамент 1 кг — Чорний | NYTKA</g:title>
       <g:description>PLA+ пластик для 3D-принтера, котушка 1 кг, діаметр 1.75 мм. Легкий друк без деформацій і запаху, підходить для будь-якого FDM-принтера. Колір: Чорний. Відправка Новою Поштою за 1-2 дні.</g:description>
-      <g:link>https://www.nytka.store/pla-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/pla-blk.jpg</g:image_link>
+      <g:link>https://www.nytka.store/pla-filament/pla-plus-chornyi/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/pla-blk-clean.jpg</g:image_link>
       <g:availability>out_of_stock</g:availability>
       <g:price>350.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>
@@ -26,8 +26,8 @@
       <g:id>FL-PETG-CLR</g:id>
       <g:title>PETG філамент 1.75 мм 3 кг — Прозорий | NYTKA</g:title>
       <g:description>PETG пластик для 3D-принтера, котушка 3 кг, діаметр 1.75 мм, точність ±0.02 мм. Міцний, вологостійкий і стійкий до удару — для функціональних деталей, корпусів і виробів для вулиці. Колір: Прозорий. Відправка Новою Поштою в день замовлення.</g:description>
-      <g:link>https://www.nytka.store/petg-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/petg-clr.jpg</g:image_link>
+      <g:link>https://www.nytka.store/petg-filament/prozoryi/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/petg-clr-clean.jpg</g:image_link>
       <g:availability>out_of_stock</g:availability>
       <g:price>950.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>
@@ -44,8 +44,8 @@
       <g:id>FL-PETG-BLK</g:id>
       <g:title>PETG філамент 1.75 мм 3 кг — Чорний | NYTKA</g:title>
       <g:description>PETG пластик для 3D-принтера, котушка 3 кг, діаметр 1.75 мм, точність ±0.02 мм. Міцний, вологостійкий і стійкий до удару — для функціональних деталей, корпусів і виробів для вулиці. Колір: Чорний. Відправка Новою Поштою в день замовлення.</g:description>
-      <g:link>https://www.nytka.store/petg-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/petg-blk.jpg</g:image_link>
+      <g:link>https://www.nytka.store/petg-filament/chornyi/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/petg-blk-clean.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>950.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>
@@ -62,8 +62,8 @@
       <g:id>FL-PETG-RED</g:id>
       <g:title>PETG філамент 1.75 мм 3 кг — Червоний | NYTKA</g:title>
       <g:description>PETG пластик для 3D-принтера, котушка 3 кг, діаметр 1.75 мм, точність ±0.02 мм. Міцний, вологостійкий і стійкий до удару — для функціональних деталей, корпусів і виробів для вулиці. Колір: Червоний. Відправка Новою Поштою в день замовлення.</g:description>
-      <g:link>https://www.nytka.store/petg-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/petg-red.jpg</g:image_link>
+      <g:link>https://www.nytka.store/petg-filament/chervonyi/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/petg-red-clean.jpg</g:image_link>
       <g:availability>out_of_stock</g:availability>
       <g:price>950.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>
@@ -80,8 +80,8 @@
       <g:id>FL-PETG-KHK</g:id>
       <g:title>PETG філамент 1.75 мм 3 кг — Хакі | NYTKA</g:title>
       <g:description>PETG пластик для 3D-принтера, котушка 3 кг, діаметр 1.75 мм, точність ±0.02 мм. Міцний, вологостійкий і стійкий до удару — для функціональних деталей, корпусів і виробів для вулиці. Колір: Хакі. Відправка Новою Поштою в день замовлення.</g:description>
-      <g:link>https://www.nytka.store/petg-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/petg-khaki.jpg</g:image_link>
+      <g:link>https://www.nytka.store/petg-filament/khaki/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/petg-khaki-clean.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>950.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>
@@ -98,8 +98,8 @@
       <g:id>FL-PETG-GRP</g:id>
       <g:title>PETG філамент 1.75 мм 3 кг — Сірий графіт | NYTKA</g:title>
       <g:description>PETG пластик для 3D-принтера, котушка 3 кг, діаметр 1.75 мм, точність ±0.02 мм. Міцний, вологостійкий і стійкий до удару — для функціональних деталей, корпусів і виробів для вулиці. Колір: Сірий графіт. Відправка Новою Поштою в день замовлення.</g:description>
-      <g:link>https://www.nytka.store/petg-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/petg-graphite.jpg</g:image_link>
+      <g:link>https://www.nytka.store/petg-filament/siryi-grafit/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/petg-graphite-clean.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>950.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>
@@ -116,8 +116,8 @@
       <g:id>FL-PLA-GLD</g:id>
       <g:title>PLA Silk філамент 1 кг — Золотий | NYTKA</g:title>
       <g:description>PLA Silk пластик для 3D-принтера, котушка 1 кг, діаметр 1.75 мм. Легкий друк без деформацій і запаху, підходить для будь-якого FDM-принтера. Колір: Золотий. Відправка Новою Поштою за 1-2 дні.</g:description>
-      <g:link>https://www.nytka.store/pla-filament/</g:link>
-      <g:image_link>https://www.nytka.store/images/products/pla-gld.jpg</g:image_link>
+      <g:link>https://www.nytka.store/pla-filament/pla-silk-zolotyi/</g:link>
+      <g:image_link>https://www.nytka.store/images/products/pla-gld-clean.jpg</g:image_link>
       <g:availability>out_of_stock</g:availability>
       <g:price>410.00 UAH</g:price>
       <g:brand>NYTKA</g:brand>

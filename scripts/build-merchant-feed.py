@@ -8,6 +8,10 @@ import json
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog import PAGES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.nytka.store"
@@ -17,7 +21,6 @@ TYPES = {
     "FL-PETG": {
         "material": "PETG",
         "weight": "3 kg",
-        "link": f"{SITE}/petg-filament/",
         "title": "PETG філамент 1.75 мм 3 кг — {color} | NYTKA",
         "desc": "PETG пластик для 3D-принтера, котушка 3 кг, діаметр 1.75 мм, точність ±0.02 мм. "
                 "Міцний, вологостійкий і стійкий до удару — для функціональних деталей, корпусів "
@@ -26,13 +29,15 @@ TYPES = {
     "FL-PLA": {
         "material": "PLA",
         "weight": "1 kg",
-        "link": f"{SITE}/pla-filament/",
         "title": "{name} філамент 1 кг — {color} | NYTKA",
         "desc": "{name} пластик для 3D-принтера, котушка 1 кг, діаметр 1.75 мм. Легкий друк без "
                 "деформацій і запаху, підходить для будь-якого FDM-принтера. Колір: {color}. "
                 "Відправка Новою Поштою за 1-2 дні.",
     },
 }
+
+
+SKU_PAGES = {v["sku"]: v for v in PAGES.values()}
 
 
 def products():
@@ -66,8 +71,8 @@ def item_xml(p):
         "g:id": sku,
         "g:title": t["title"].format(name=base, color=color),
         "g:description": t["desc"].format(name=base, color=color),
-        "g:link": t["link"],
-        "g:image_link": p["image"],
+        "g:link": f'{SITE}/{SKU_PAGES[sku]["slug"]}',
+        "g:image_link": p["image"],  # у JSON-LD вже фото без написів (-clean)
         "g:availability": avail,
         "g:price": f'{float(offer["price"]):.2f} {offer["priceCurrency"]}',
         "g:brand": p.get("brand", {}).get("name", "NYTKA"),
