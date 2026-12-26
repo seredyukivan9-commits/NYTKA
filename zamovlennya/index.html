@@ -154,6 +154,13 @@ button.btn[disabled]{opacity:.6;cursor:wait}
 .ok-head{text-align:center;padding:10px 0 26px}
 .ok-ic{width:64px;height:64px;border-radius:50%;background:rgba(34,197,94,.15);color:#4ade80;font-size:32px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
 .ok-num{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 16px;margin:6px 0 4px}
+.pay-panel{border-color:rgba(23,105,255,.5)}
+.req{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.req-l{font-size:12px;color:var(--text-mute);margin-bottom:2px}
+.req-v{font-size:15px;word-break:break-word}
+.req-v.big{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.copy{flex:none;background:transparent;border:1px solid var(--border);color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
 .steps{padding-left:20px}
 .steps li{margin-bottom:8px;color:#E5E5E5}
 @media(max-width:860px){.co{grid-template-columns:1fr}.summary{position:static}}
@@ -198,6 +205,7 @@ var SHIPPING = {"np_branch": {"label": "Нова Пошта — відділен
 var PRODUCTS = {"pla-blk": {"price": 350, "inStock": false, "url": "pla-filament/pla-plus-chornyi/", "kg": 1.0}, "petg-clr": {"price": 950, "inStock": false, "url": "petg-filament/prozoryi/", "kg": 3.0}, "petg-blk": {"price": 950, "inStock": true, "url": "petg-filament/chornyi/", "kg": 3.0}, "petg-red": {"price": 950, "inStock": false, "url": "petg-filament/chervonyi/", "kg": 3.0}, "petg-khaki": {"price": 950, "inStock": true, "url": "petg-filament/khaki/", "kg": 3.0}, "petg-graphite": {"price": 950, "inStock": true, "url": "petg-filament/siryi-grafit/", "kg": 3.0}, "pla-gld": {"price": 410, "inStock": false, "url": "pla-filament/pla-silk-zolotyi/", "kg": 1.0}};
 var VOLUME_TIERS = [{"min": 10, "price": 900}];
 var PACKAGING_KG = 0.3, CUTOFF_HOUR = 17;
+var PAYEE = {"name": "ФОП Середюк Ірина Валентинівна", "code": "2980511506", "bank": "АТ КБ «ПриватБанк»", "iban": "UA803052990000026006030823317", "vat": "без ПДВ"};
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function money(n){ return Math.round(n).toLocaleString('uk-UA') + ' грн'; }
@@ -227,11 +235,27 @@ if(!o){
 var rows = o.items.map(function(i){
   return '<div class="item"><img src="../' + esc(i.img.replace('.jpg', '-clean.jpg')) + '" alt="" onerror="this.src=\'../' + esc(i.img) + '\'"><div><h3>' + esc(i.name) + '</h3><div class="meta">' + i.qty + ' шт × ' + i.unit + ' грн</div></div><div class="ctl"><div class="sum">' + money(i.qty * i.unit) + '</div></div></div>';
 }).join('');
+function copyRow(label, value, big, copyValue){
+  return '<div class="req"><div><div class="req-l">' + label + '</div><div class="req-v' + (big ? ' big' : '') + '">' + esc(value) + '</div></div><button type="button" class="copy" data-copy="' + esc(copyValue || value) + '">Копіювати</button></div>';
+}
+function ibanBlock(){
+  if(!o.payIban) return '';
+  var purpose = 'Оплата за замовлення № ' + o.number + ', ' + PAYEE.vat;
+  return '<section class="panel pay-panel"><h2>Реквізити для оплати</h2>' +
+    copyRow('Сума до оплати', o.goods.toFixed(2).replace('.', ',') + ' грн', true, o.goods.toFixed(2)) +
+    copyRow('Отримувач', PAYEE.name) +
+    copyRow('IBAN', PAYEE.iban) +
+    copyRow('Код отримувача (РНОКПП)', PAYEE.code) +
+    copyRow('Банк отримувача', PAYEE.bank) +
+    copyRow('Призначення платежу', purpose) +
+    '<p class="note">Сума включає лише товари; доставку сплачуєте перевізнику при отриманні. Оплатити можна в застосунку будь-якого банку: скопіюйте IBAN і вкажіть призначення платежу з номером замовлення. Відправимо замовлення після зарахування оплати (зазвичай до 1 робочого дня).' +
+    (o.military ? '<br><b>Ви обрали спецціну для військових / волонтерів — дочекайтеся перерахунку від менеджера, перш ніж оплачувати.</b>' : '') + '</p></section>';
+}
 var from = new Date(o.eta_from), to = new Date(o.eta_to), ship = new Date(o.ship_date);
 box.innerHTML =
   '<div class="ok-head"><div class="ok-ic">✓</div><h1>Дякуємо, замовлення прийнято!</h1>' +
   '<div>Номер замовлення</div><div class="ok-num">' + esc(o.number) + '</div>' +
-  '<p class="lead" style="margin:10px auto 0">Менеджер зв\'яжеться з вами найближчим часом, щоб підтвердити замовлення' + (o.pay.indexOf('Переказ') === 0 ? ' і надіслати реквізити для оплати' : '') + '.</p></div>' +
+  '<p class="lead" style="margin:10px auto 0">' + (o.payIban ? 'Оплатіть замовлення за реквізитами нижче — відправимо одразу після зарахування оплати.' : 'Менеджер зв’яжеться з вами найближчим часом, щоб підтвердити замовлення.') + '</p></div>' + ibanBlock() +
   '<section class="panel"><h2>Склад замовлення</h2>' + rows +
   '<div class="line" style="margin-top:8px"><span>Товари</span><span>' + money(o.goods) + '</span></div>' +
   (o.discount ? '<div class="line"><span>У т.ч. знижка за обсяг</span><span>−' + money(o.discount) + '</span></div>' : '') +
@@ -245,10 +269,17 @@ box.innerHTML =
   '<div class="line"><span>Оплата</span><span>' + esc(o.pay) + '</span></div>' +
   '<div class="line"><span>Відправка</span><span>' + fmtDate(ship) + '</span></div>' +
   '<div class="line"><span>Орієнтовна доставка</span><span>' + fmtShort(from) + ' – ' + fmtShort(to) + '</span></div></section>' +
-  '<section class="panel"><h2>Що далі</h2><ol class="steps"><li>Менеджер підтвердить наявність і деталі замовлення в Telegram або телефоном.</li><li>Ми відправимо посилку й надішлемо номер ТТН для відстеження.</li><li>Отримайте замовлення у ' + (o.method === 'np_courier' ? 'кур\'єра' : 'відділенні / поштоматі') + '.</li></ol>' +
+  '<section class="panel"><h2>Що далі</h2><ol class="steps">' + (o.payIban ? '<li>Оплатіть замовлення за реквізитами вище.</li>' : '') + '<li>Менеджер підтвердить наявність і деталі замовлення в Telegram або телефоном.</li><li>Ми відправимо посилку й надішлемо номер ТТН для відстеження.</li><li>Отримайте замовлення у ' + (o.method === 'np_courier' ? 'кур\'єра' : 'відділенні / поштоматі') + '.</li></ol>' +
   '<p style="margin-top:14px">Питання щодо замовлення: <a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram @nytkastore</a> · <a href="tel:+380666914733">+38 (066) 691-47-33</a></p></section>' +
   '<p style="text-align:center"><a class="btn" href="../#catalog">Продовжити покупки</a></p>';
 
+box.addEventListener('click', function(e){
+  var b = e.target.closest('.copy'); if(!b) return;
+  var v = b.dataset.copy;
+  var done = function(){ b.textContent = 'Скопійовано ✓'; setTimeout(function(){ b.textContent = 'Копіювати'; }, 1600); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, function(){});
+  else { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(er){} t.remove(); }
+});
 if(!o.tracked){
   var ids = o.items.map(function(i){ return i.id; });
   if(window.fbq) fbq('track', 'Purchase', {content_ids: ids, content_type: 'product', contents: o.items.map(function(i){ return {id: i.id, quantity: i.qty}; }), num_items: o.items.reduce(function(s,i){ return s + i.qty; }, 0), value: o.goods, currency: 'UAH'}, {eventID: o.number});
