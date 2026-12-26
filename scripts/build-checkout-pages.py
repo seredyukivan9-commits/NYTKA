@@ -21,34 +21,7 @@ _spec = importlib.util.spec_from_file_location("bpp", HERE / "build-product-page
 bpp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bpp)
 
-# ---------------------------------------------------------------------------
-# ОРІЄНТОВНІ ТАРИФИ — перевіряйте з актуальними тарифами перевізників.
-# tiers: [макс. вага кг, ціна грн]; cod: [фіксована частина грн, відсоток]
-# ---------------------------------------------------------------------------
-SHIPPING = {
-    "np_branch": {"label": "Нова Пошта — відділення", "short": "Відділення НП",
-                  "tiers": [[2, 80], [10, 120], [30, 180]], "cod": [20, 0.02], "days": [1, 2]},
-    "np_locker": {"label": "Нова Пошта — поштомат", "short": "Поштомат НП",
-                  "tiers": [[2, 80], [10, 120], [20, 150]], "cod": [20, 0.02], "days": [1, 2]},
-    "np_courier": {"label": "Нова Пошта — кур'єр за адресою", "short": "Кур'єр НП",
-                   "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]},
-    "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта",
-                  "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]},
-    "pickup": {"label": "Самовивіз — м. Ковель", "short": "Самовивіз", "pickup": True,
-               "tiers": [[1000, 0]], "cod": [0, 0], "days": [0, 0]},
-}
-PACKAGING_KG = 0.3     # вага пакування на одну котушку
-CUTOFF_HOUR = 17       # замовлення після цієї години відправляються наступного робочого дня
-VOLUME_TIERS = [{"min": 10, "price": 900}]
-
-# Реквізити для оплати переказом (показуються покупцю після оформлення замовлення)
-PAYEE = {
-    "name": "ФОП Середюк Ірина Валентинівна",
-    "code": "2980511506",
-    "bank": "АТ КБ «ПриватБанк»",
-    "iban": "UA803052990000026006030823317",
-    "vat": "без ПДВ",
-}
+from sitedata import SHIPPING, PACKAGING_KG, CUTOFF_HOUR, VOLUME_TIERS, PAYEE  # noqa: E402,F401  (тарифи й реквізити — у sitedata.py)
 
 
 def products_snapshot():
@@ -58,7 +31,7 @@ def products_snapshot():
         snap[p["id"]] = {
             "price": p["price"], "inStock": p.get("inStock", True),
             "url": PAGES.get(p["id"], {}).get("slug", ""),
-            "kg": mat.get("weight_g", 1000) / 1000,
+            "kg": mat.get("weight_g", 1000) / 1000, "cat": p["cat"],
         }
     return snap
 
@@ -156,6 +129,7 @@ function deliveryWindow(method, now){
   return {ship: ship, from: addDays(ship, d[0]), to: addDays(ship, d[1])};
 }
 function fmtDate(d){ return d.toLocaleDateString('uk-UA', {weekday:'short', day:'numeric', month:'long'}); }
+function gaItems(list){ return list.map(function(i){ return {item_id: i.id, item_name: i.name, item_brand: 'NYTKA', item_category: (PRODUCTS[i.id] || {}).cat, price: i.unit || i.price, quantity: i.qty}; }); }
 function fmtShort(d){ return d.toLocaleDateString('uk-UA', {day:'numeric', month:'long'}); }
 """
 
@@ -431,6 +405,7 @@ document.getElementById('form').addEventListener('focusin', function(){
   if(started || !cart.length) return; started = true;
   var t = totals();
   if(window.fbq) fbq('track', 'InitiateCheckout', {content_ids: cart.map(function(i){ return i.id; }), content_type: 'product', contents: cart.map(function(i){ return {id: i.id, quantity: i.qty}; }), num_items: t.qty, value: t.goods, currency: 'UAH'});
+  if(window.nyTrack) nyTrack('begin_checkout', {currency: 'UAH', value: t.goods, items: gaItems(cart)});
   if(window.ttq) ttq.track('InitiateCheckout', {contents: cart.map(function(i){ return {content_id: i.id, content_type: 'product', content_name: i.name}; }), value: t.goods, currency: 'UAH'});
 });
 
@@ -562,6 +537,7 @@ box.addEventListener('click', function(e){
 });
 if(!o.tracked){
   var ids = o.items.map(function(i){ return i.id; });
+  if(window.nyTrack) nyTrack('purchase', {transaction_id: o.number, currency: 'UAH', value: o.goods, shipping: o.ship || 0, items: gaItems(o.items)});
   if(window.fbq) fbq('track', 'Purchase', {content_ids: ids, content_type: 'product', contents: o.items.map(function(i){ return {id: i.id, quantity: i.qty}; }), num_items: o.items.reduce(function(s,i){ return s + i.qty; }, 0), value: o.goods, currency: 'UAH'}, {eventID: o.number});
   if(window.ttq){
     var c = o.items.map(function(i){ return {content_id: i.id, content_type: 'product', content_name: i.name}; });

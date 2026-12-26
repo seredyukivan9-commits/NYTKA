@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import MATERIALS, PAGES, SITE, clean_image  # noqa: E402
-from sitedata import footer_html  # noqa: E402
+from sitedata import CUTOFF_HOUR, PACKAGING_KG, SHIPPING, footer_html  # noqa: E402
 
 esc = html.escape
 
@@ -100,6 +100,26 @@ def stock_badge(p):
             else '<span class="stock out">Немає в наявності</span>')
 
 
+def shipping_details(mat):
+    """OfferShippingDetails: найдешевший спосіб доставки НП для однієї котушки (орієнтовний тариф)."""
+    kg = mat["weight_g"] / 1000 + PACKAGING_KG
+    s = SHIPPING["np_branch"]
+    rate = next(price for max_kg, price in s["tiers"] if kg <= max_kg)
+    return {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {"@type": "MonetaryAmount", "value": rate, "currency": "UAH"},
+        "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "UA"},
+        "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+            "transitTime": {"@type": "QuantitativeValue", "minValue": s["days"][0], "maxValue": s["days"][1], "unitCode": "DAY"},
+            "cutoffTime": f"{CUTOFF_HOUR:02d}:00:00+02:00",
+            "businessDays": {"@type": "OpeningHoursSpecification",
+                             "dayOfWeek": ["https://schema.org/" + d for d in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")]},
+        },
+    }
+
+
 def product_jsonld(p, page, mat, url, image_url, title, description):
     offer = {
         "@type": "Offer",
@@ -109,6 +129,12 @@ def product_jsonld(p, page, mat, url, image_url, title, description):
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/" + ("InStock" if p.get("inStock", True) else "OutOfStock"),
         "seller": {"@type": "Organization", "name": "NYTKA"},
+        "shippingDetails": shipping_details(mat),
+        **({"priceSpecification": [
+            {"@type": "UnitPriceSpecification", "price": p["price"], "priceCurrency": "UAH"},
+            {"@type": "UnitPriceSpecification", "priceType": "https://schema.org/StrikethroughPrice",
+             "price": p["oldPrice"], "priceCurrency": "UAH"},
+        ]} if p.get("oldPrice") else {}),
         "hasMerchantReturnPolicy": {
             "@type": "MerchantReturnPolicy",
             "applicableCountry": "UA",
@@ -189,12 +215,14 @@ def build_page(p, siblings, parts):
     about = "\n".join(f"  <p>{esc(t)}</p>" for t in mat["about"])
     old = f'<span class="old">{p["oldPrice"]} грн</span>' if p.get("oldPrice") else ""
 
-    cart_item = {k: p[k] for k in ("id", "name", "price", "meta", "grad", "img") if k in p}
+    cart_item = {k: p[k] for k in ("id", "name", "price", "meta", "grad", "img", "cat") if k in p}
     js = f"""<script>
 (function(){{
   var P = {json.dumps(cart_item, ensure_ascii=False)};
   var ev = {{content_ids:[P.id], content_type:'product', content_name:P.name, value:P.price, currency:'UAH'}};
   if(window.fbq) fbq('track','ViewContent', ev);
+  function gaItem(qty){{ return {{item_id:P.id, item_name:P.name, item_brand:'NYTKA', item_category:P.cat, price:P.price, quantity:qty}}; }}
+  if(window.nyTrack) nyTrack('view_item', {{currency:'UAH', value:P.price, items:[gaItem(1)]}});
   if(window.ttq) ttq.track('ViewContent', {{contents:[{{content_id:P.id, content_type:'product', content_name:P.name}}], value:P.price, currency:'UAH'}});
   function getCart(){{ try{{ return JSON.parse(localStorage.getItem('nytka_cart')) || []; }}catch(e){{ return []; }} }}
   function showCount(){{
@@ -213,6 +241,7 @@ def build_page(p, siblings, parts):
     showCount();
     document.getElementById('added').classList.add('show');
     if(window.fbq) fbq('track','AddToCart', {{content_ids:[P.id], content_name:P.name, content_type:'product', contents:[{{id:P.id, quantity:q}}], value:P.price*q, currency:'UAH'}});
+    if(window.nyTrack) nyTrack('add_to_cart', {{currency:'UAH', value:P.price*q, items:[gaItem(q)]}});
     if(window.ttq) ttq.track('AddToCart', {{contents:[{{content_id:P.id, content_type:'product', content_name:P.name}}], value:P.price*q, currency:'UAH'}});
   }};
 }})();

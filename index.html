@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<!-- NYTKA ANALYTICS -->
+<script>
+window.dataLayer = window.dataLayer || [];
+/* GA4 e-commerce: nyTrack('add_to_cart', {currency:'UAH', value:950, items:[{item_id:'petg-blk', ...}]}) */
+window.nyTrack = function(name, ecommerce){
+  try{
+    window.dataLayer.push({ecommerce: null});
+    window.dataLayer.push({event: name, ecommerce: ecommerce});
+    if(window.NY_GTAG && window.gtag) window.gtag('event', name, ecommerce);
+  }catch(e){}
+};
+</script>
+<!-- /NYTKA ANALYTICS -->
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -183,7 +196,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     { "@type": "Question", "name": "Як зберігати філамент?",
       "acceptedAnswer": {"@type":"Answer","text":"Філамент гігроскопічний, тому зберігайте котушки в герметичному контейнері або вакуумному пакеті із силікагелем. Перед друком вологий пластик можна просушити в дегідраторі або духовці при низькій температурі."} },
     { "@type": "Question", "name": "Скільки коштує філамент PLA 1.75мм?",
-      "acceptedAnswer": {"@type":"Answer","text":"Ціна на якісний PLA-філамент 1.75 мм у магазині NYTKA починається від 350 грн за стандартну котушку 1 кг. Спеціальні серії (Silk, матові, карбонові) коштують дорожче."} },
+      "acceptedAnswer": {"@type":"Answer","text":"Ціна на якісний PLA-філамент 1.75 мм у магазині NYTKA починається від 350 грн за стандартну котушку 1 кг. PLA Silk з шовковистим блиском — 410 грн за котушку 1 кг."} },
     { "@type": "Question", "name": "Як швидко доставляєте філамент по Україні?",
       "acceptedAnswer": {"@type":"Answer","text":"Замовлення відправляємо в день оформлення, доставка Новою Поштою або Укрпоштою займає 1-2 дні."} }
   ]
@@ -605,9 +618,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <button class="filter-btn active" data-filter="all">Всі</button>
       <button class="filter-btn" data-filter="PETG">PETG</button>
       <button class="filter-btn" data-filter="PLA">PLA</button>
-      <button class="filter-btn" data-filter="ABS">ABS</button>
-      <button class="filter-btn" data-filter="TPU">TPU</button>
-      <button class="filter-btn" data-filter="Special">Спеціальні</button>
     </div>
     <div class="products" id="products"><!-- injected by JS --></div>
   </div>
@@ -643,7 +653,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <div class="mat-row"><dt>Складність</dt><dd><span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i></span></dd></div>
           <div class="mat-row"><dt>Ціна</dt><dd>від 390 грн</dd></div>
         </dl>
-        <button class="btn btn-ghost btn-block choose-mat" data-filter="ABS">Обрати цей матеріал</button>
+        <button class="btn btn-ghost btn-block" disabled>Наразі немає в каталозі</button>
       </article>
       <article class="mat-card">
         <h3>PETG</h3><div class="mat-tag">Універсал</div>
@@ -666,7 +676,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <div class="mat-row"><dt>Складність</dt><dd><span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i></span></dd></div>
           <div class="mat-row"><dt>Ціна</dt><dd>від 480 грн</dd></div>
         </dl>
-        <button class="btn btn-ghost btn-block choose-mat" data-filter="TPU">Обрати цей матеріал</button>
+        <button class="btn btn-ghost btn-block" disabled>Наразі немає в каталозі</button>
       </article>
     </div>
   </div>
@@ -749,7 +759,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Скільки коштує філамент PLA 1.75мм?<span class="chev">+</span></button>
-          <div class="faq-a"><p>Ціна на якісний PLA-філамент 1.75 мм у NYTKA починається від 350 грн за стандартну котушку 1 кг. Спеціальні серії коштують дорожче.</p></div>
+          <div class="faq-a"><p>Ціна на якісний PLA-філамент 1.75 мм у NYTKA починається від 350 грн за стандартну котушку 1 кг. PLA Silk з шовковистим блиском — 410 грн за котушку 1 кг.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">Як швидко доставляєте по Україні?<span class="chev">+</span></button>
@@ -781,9 +791,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <ul>
           <li><a href="pla-filament/">PLA філамент</a></li>
           <li><a href="petg-filament/">PETG філамент</a></li>
-          <li><a href="?filter=ABS#catalog">ABS філамент</a></li>
-          <li><a href="?filter=TPU#catalog">TPU гнучкий</a></li>
-          <li><a href="?filter=Special#catalog">Спеціальні</a></li>
+          <li><a href="#catalog">Усі товари</a></li>
+          <li><a href="opt/">Опт і спецціни для ЗСУ</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -794,18 +803,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <li><a href="oplata-i-dostavka/">Оплата і доставка</a></li>
           <li><a href="garantiya-ta-povernennya/">Гарантія, обмін і повернення</a></li>
           <li><a href="privacy-policy/">Політика конфіденційності</a></li>
+          <li><a href="umovy-prydbannya/">Умови придбання</a></li>
           <li><a href="oferta/">Публічна оферта</a></li>
           <li><a href="opt/">Опт і спецціни для ЗСУ</a></li>
           <li><a href="blog/">Блог</a></li>
         </ul>
       </div>
       <div class="footer-col newsletter">
-        <h4>Розсилка</h4>
-        <p>Знижки, новинки та поради з друку. Без спаму.</p>
-        <div class="news-form">
-          <input type="email" id="newsEmail" placeholder="Ваш email" aria-label="Email для розсилки">
-          <button class="btn btn-primary btn-sm" id="newsBtn">ОК</button>
-        </div>
+        <h4>Новини та акції</h4>
+        <p>Новинки, надходження кольорів і поради з друку — у нашому Telegram та Instagram.</p>
         <div class="socials">
           <a href="https://t.me/nytkastore" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 4 3 11l6 2 2 6 4-4 4 3z"/></svg></a>
           <a href="https://www.instagram.com/nytka.filament?stkn=ZDh4ODNyemhqaHA3&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="#fff"/></svg></a>
@@ -840,13 +846,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <script>
 /* ============ PRODUCT DATA ============ */
 const PRODUCTS = [
-  {id:'pla-blk', url:'pla-filament/pla-plus-chornyi/', name:'PLA+ 1.75мм — Чорний', cat:'PLA', meta:'Чорний · PLA+ · 1 кг', price:350, badge:'hit', grad:'linear-gradient(135deg,#2b2b33,#0c0c12)', img:'images/products/pla-blk.jpg', inStock:false},
+  {id:'pla-blk', url:'pla-filament/pla-plus-chornyi/', name:'PLA+ 1.75мм — Чорний', cat:'PLA', meta:'Чорний · PLA+ · 1 кг', price:350, grad:'linear-gradient(135deg,#2b2b33,#0c0c12)', img:'images/products/pla-blk.jpg', inStock:false},
   {id:'petg-clr', url:'petg-filament/prozoryi/', name:'PETG 1.75мм — Прозорий', cat:'PETG', meta:'Прозорий · PETG · 3 кг', price:950, oldPrice:1050, badge:'sale', grad:'linear-gradient(135deg,#9fe7ff,#3aa6c9)', img:'images/products/petg-clr.jpg', inStock:false},
   {id:'petg-blk', url:'petg-filament/chornyi/', name:'PETG 1.75мм — Чорний', cat:'PETG', meta:'Чорний · PETG · 3 кг', price:950, oldPrice:1050, badge:'sale', grad:'linear-gradient(135deg,#3a3a3a,#0a0a0a)', img:'images/products/petg-blk.jpg', inStock:true},
   {id:'petg-red', url:'petg-filament/chervonyi/', name:'PETG 1.75мм — Червоний', cat:'PETG', meta:'Червоний · PETG · 3 кг', price:950, oldPrice:1050, badge:'sale', grad:'linear-gradient(135deg,#ff5252,#b81d1d)', img:'images/products/petg-red.jpg', inStock:false},
   {id:'petg-khaki', url:'petg-filament/khaki/', name:'PETG 1.75мм — Хакі', cat:'PETG', meta:'Хакі · PETG · 3 кг', price:950, oldPrice:1050, badge:'sale', grad:'linear-gradient(135deg,#a49463,#6b5f3e)', img:'images/products/petg-khaki.jpg', inStock:true},
   {id:'petg-graphite', url:'petg-filament/siryi-grafit/', name:'PETG 1.75мм — Сірий графіт', cat:'PETG', meta:'Сірий графіт · PETG · 3 кг', price:950, oldPrice:1050, badge:'sale', grad:'linear-gradient(135deg,#7a7d85,#3f4147)', img:'images/products/petg-graphite.jpg', inStock:true},
-  {id:'pla-gld', url:'pla-filament/pla-silk-zolotyi/', name:'PLA Silk 1.75мм — Золотий', cat:'PLA', meta:'Золотий · PLA Silk · 1 кг', price:410, badge:'hit', grad:'linear-gradient(135deg,#ffd87a,#c9941f)', img:'images/products/pla-gld.jpg', inStock:false}
+  {id:'pla-gld', url:'pla-filament/pla-silk-zolotyi/', name:'PLA Silk 1.75мм — Золотий', cat:'PLA', meta:'Золотий · PLA Silk · 1 кг', price:410, grad:'linear-gradient(135deg,#ffd87a,#c9941f)', img:'images/products/pla-gld.jpg', inStock:false}
 ];
 const badgeLabel = {hit:'Хіт продажів', new:'Новинка', sale:'Знижка'};
 
@@ -968,6 +974,8 @@ function addToCart(id, qty=1){
     content_ids: [p.id], content_name: p.name, content_type: 'product',
     contents: [{id: p.id, quantity: qty}], value: p.price*qty, currency: 'UAH'
   });
+  if(window.nyTrack) nyTrack('add_to_cart', {currency: 'UAH', value: p.price*qty,
+    items: [{item_id: p.id, item_name: p.name, item_brand: 'NYTKA', item_category: p.cat, price: p.price, quantity: qty}]});
 }
 function changeQty(id, d){
   const item = findItem(id); if(!item) return;
@@ -1073,11 +1081,7 @@ $('#burger').addEventListener('click', ()=> $('#navMenu').classList.toggle('mobi
 document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>$('#navMenu').classList.remove('mobile-open')));
 
 /* ============ NEWSLETTER ============ */
-$('#newsBtn').addEventListener('click', ()=>{
-  const v = $('#newsEmail').value.trim();
-  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ alert('Дякуємо! Ви підписані на розсилку NYTKA.'); $('#newsEmail').value=''; }
-  else { alert('Введіть коректний email.'); }
-});
+
 
 /* ============ INIT ============ */
 const urlFilter = new URLSearchParams(location.search).get('filter');

@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<!-- NYTKA ANALYTICS -->
+<script>
+window.dataLayer = window.dataLayer || [];
+/* GA4 e-commerce: nyTrack('add_to_cart', {currency:'UAH', value:950, items:[{item_id:'petg-blk', ...}]}) */
+window.nyTrack = function(name, ecommerce){
+  try{
+    window.dataLayer.push({ecommerce: null});
+    window.dataLayer.push({event: name, ecommerce: ecommerce});
+    if(window.NY_GTAG && window.gtag) window.gtag('event', name, ecommerce);
+  }catch(e){}
+};
+</script>
+<!-- /NYTKA ANALYTICS -->
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -87,6 +100,44 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   "seller": {
    "@type": "Organization",
    "name": "NYTKA"
+  },
+  "shippingDetails": {
+   "@type": "OfferShippingDetails",
+   "shippingRate": {
+    "@type": "MonetaryAmount",
+    "value": 80,
+    "currency": "UAH"
+   },
+   "shippingDestination": {
+    "@type": "DefinedRegion",
+    "addressCountry": "UA"
+   },
+   "deliveryTime": {
+    "@type": "ShippingDeliveryTime",
+    "handlingTime": {
+     "@type": "QuantitativeValue",
+     "minValue": 0,
+     "maxValue": 1,
+     "unitCode": "DAY"
+    },
+    "transitTime": {
+     "@type": "QuantitativeValue",
+     "minValue": 1,
+     "maxValue": 2,
+     "unitCode": "DAY"
+    },
+    "cutoffTime": "17:00:00+02:00",
+    "businessDays": {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "https://schema.org/Monday",
+      "https://schema.org/Tuesday",
+      "https://schema.org/Wednesday",
+      "https://schema.org/Thursday",
+      "https://schema.org/Friday"
+     ]
+    }
+   }
   },
   "hasMerchantReturnPolicy": {
    "@type": "MerchantReturnPolicy",
@@ -317,6 +368,7 @@ button.btn[disabled]{background:#2a2d38;color:var(--text-mute);cursor:not-allowe
         <li><a href="../../oplata-i-dostavka/">Оплата і доставка</a></li>
         <li><a href="../../garantiya-ta-povernennya/">Гарантія, обмін і повернення</a></li>
         <li><a href="../../cart/">Кошик</a></li>
+        <li><a href="../../umovy-prydbannya/">Умови придбання</a></li>
         <li><a href="../../oferta/">Публічна оферта</a></li>
         <li><a href="../../privacy-policy/">Політика конфіденційності</a></li>
       </ul></div>
@@ -339,9 +391,11 @@ button.btn[disabled]{background:#2a2d38;color:var(--text-mute);cursor:not-allowe
 <!-- /NYTKA FOOTER -->
 <script>
 (function(){
-  var P = {"id": "pla-blk", "name": "PLA+ 1.75мм — Чорний", "price": 350, "meta": "Чорний · PLA+ · 1 кг", "grad": "linear-gradient(135deg,#2b2b33,#0c0c12)", "img": "images/products/pla-blk.jpg"};
+  var P = {"id": "pla-blk", "name": "PLA+ 1.75мм — Чорний", "price": 350, "meta": "Чорний · PLA+ · 1 кг", "grad": "linear-gradient(135deg,#2b2b33,#0c0c12)", "img": "images/products/pla-blk.jpg", "cat": "PLA"};
   var ev = {content_ids:[P.id], content_type:'product', content_name:P.name, value:P.price, currency:'UAH'};
   if(window.fbq) fbq('track','ViewContent', ev);
+  function gaItem(qty){ return {item_id:P.id, item_name:P.name, item_brand:'NYTKA', item_category:P.cat, price:P.price, quantity:qty}; }
+  if(window.nyTrack) nyTrack('view_item', {currency:'UAH', value:P.price, items:[gaItem(1)]});
   if(window.ttq) ttq.track('ViewContent', {contents:[{content_id:P.id, content_type:'product', content_name:P.name}], value:P.price, currency:'UAH'});
   function getCart(){ try{ return JSON.parse(localStorage.getItem('nytka_cart')) || []; }catch(e){ return []; } }
   function showCount(){
@@ -360,6 +414,7 @@ button.btn[disabled]{background:#2a2d38;color:var(--text-mute);cursor:not-allowe
     showCount();
     document.getElementById('added').classList.add('show');
     if(window.fbq) fbq('track','AddToCart', {content_ids:[P.id], content_name:P.name, content_type:'product', contents:[{id:P.id, quantity:q}], value:P.price*q, currency:'UAH'});
+    if(window.nyTrack) nyTrack('add_to_cart', {currency:'UAH', value:P.price*q, items:[gaItem(q)]});
     if(window.ttq) ttq.track('AddToCart', {contents:[{content_id:P.id, content_type:'product', content_name:P.name}], value:P.price*q, currency:'UAH'});
   };
 })();

@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<!-- NYTKA ANALYTICS -->
+<script>
+window.dataLayer = window.dataLayer || [];
+/* GA4 e-commerce: nyTrack('add_to_cart', {currency:'UAH', value:950, items:[{item_id:'petg-blk', ...}]}) */
+window.nyTrack = function(name, ecommerce){
+  try{
+    window.dataLayer.push({ecommerce: null});
+    window.dataLayer.push({event: name, ecommerce: ecommerce});
+    if(window.NY_GTAG && window.gtag) window.gtag('event', name, ecommerce);
+  }catch(e){}
+};
+</script>
+<!-- /NYTKA ANALYTICS -->
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -324,6 +337,7 @@ main ul{padding-left:20px}
         <li><a href="../oplata-i-dostavka/">Оплата і доставка</a></li>
         <li><a href="../garantiya-ta-povernennya/">Гарантія, обмін і повернення</a></li>
         <li><a href="../cart/">Кошик</a></li>
+        <li><a href="../umovy-prydbannya/">Умови придбання</a></li>
         <li><a href="../oferta/">Публічна оферта</a></li>
         <li><a href="../privacy-policy/">Політика конфіденційності</a></li>
       </ul></div>

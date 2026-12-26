@@ -1,0 +1,40 @@
+# Після кожної зміни в main перебудовує згенеровані сторінки, фід Merchant Center і sitemap,
+# щоб вони завжди відповідали цінам і наявності в index.html. Якщо щось змінилося — комітить результат,
+# і Vercel публікує оновлений сайт.
+name: Rebuild generated pages and feed
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild
+        run: python3 scripts/build-all.py
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Rebuild generated pages, feed and sitemap"
+            git push
+          else
+            echo "Nothing changed"
+          fi
