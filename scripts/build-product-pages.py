@@ -177,7 +177,7 @@ def build_page(p, siblings, parts):
       <button type="button" class="btn" id="addBtn">Додати в кошик</button>
     </div>
     <div class="bulk">Від 10 шт — 900 грн/шт</div>
-    <div class="added" id="added" role="status">✓ Додано в кошик. <a href="../../?cart=open">Оформити замовлення →</a></div>"""
+    <div class="added" id="added" role="status">✓ Додано в кошик. <a href="../../cart/">Оформити замовлення →</a></div>"""
     else:
         buy = """    <div class="buy">
       <button type="button" class="btn" disabled>Немає в наявності</button>
@@ -220,7 +220,7 @@ def build_page(p, siblings, parts):
 
     header = header.replace(
         '<a href="../../#catalog" class="btn">Каталог</a>',
-        '<a href="../../?cart=open" class="btn cart-link">Кошик<span id="cartCount"></span></a>')
+        '<a href="../../cart/" class="btn cart-link">Кошик<span id="cartCount"></span></a>')
 
     return f"""<!DOCTYPE html>
 <html lang="uk">
