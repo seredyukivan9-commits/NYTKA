@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from catalog import MATERIALS, PAGES  # noqa: E402
+from sitedata import footer_html  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("bpp", HERE / "build-product-pages.py")
 bpp = importlib.util.module_from_spec(_spec)
@@ -33,6 +34,8 @@ SHIPPING = {
                    "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]},
     "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта",
                   "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]},
+    "pickup": {"label": "Самовивіз — м. Ковель", "short": "Самовивіз", "pickup": True,
+               "tiers": [[1000, 0]], "cod": [0, 0], "days": [0, 0]},
 }
 PACKAGING_KG = 0.3     # вага пакування на одну котушку
 CUTOFF_HOUR = 17       # замовлення після цієї години відправляються наступного робочого дня
@@ -184,7 +187,7 @@ CART_BODY = """
       <section class="panel" id="secDelivery">
         <h2><span class="n">3</span>Доставка</h2>
         <div id="shipOpts"></div>
-        <div class="field suggest"><label for="fCity">Місто або населений пункт *</label><input id="fCity" autocomplete="off" placeholder="Почніть вводити, напр. Київ"><div class="sugg" id="sCity"></div><span class="err" id="eCity"></span></div>
+        <div class="field suggest" id="cityBox"><label for="fCity">Місто або населений пункт *</label><input id="fCity" autocomplete="off" placeholder="Почніть вводити, напр. Київ"><div class="sugg" id="sCity"></div><span class="err" id="eCity"></span></div>
         <div id="branchBox" class="field suggest"><label for="fBranch" id="lBranch">Відділення *</label><input id="fBranch" autocomplete="off" placeholder="Номер або адреса"><div class="sugg" id="sBranch"></div><span class="err" id="eBranch"></span></div>
         <div id="addrBox" style="display:none">
           <div class="row3">
@@ -197,7 +200,7 @@ CART_BODY = """
 
       <section class="panel" id="secPay">
         <h2><span class="n">4</span>Оплата</h2>
-        <label class="opt"><input type="radio" name="pay" value="cod" checked><div><div class="t">Накладений платіж</div><div class="d">Оплата при отриманні у відділенні чи кур'єру. Перевізник бере комісію за грошовий переказ.</div></div><div class="pr" id="codPrice"></div></label>
+        <label class="opt"><input type="radio" name="pay" value="cod" checked><div><div class="t">Накладений платіж / оплата при отриманні</div><div class="d">У відділенні чи кур'єру — перевізник бере комісію за грошовий переказ. При самовивозі — без комісії.</div></div><div class="pr" id="codPrice"></div></label>
         <label class="opt"><input type="radio" name="pay" value="iban"><div><div class="t">Оплата за реквізитами (IBAN)</div><div class="d">Реквізити, IBAN, призначення платежу та сума з’являться одразу після оформлення замовлення. Без комісії перевізника, відправка після зарахування оплати.</div></div><div class="pr">0 грн</div></label>
       </section>
 
@@ -283,8 +286,8 @@ function renderShipping(){
   Object.keys(SHIPPING).forEach(function(k, idx){
     var c = shipCost(k, t.kg), off = c === null;
     html += '<label class="opt' + (off ? ' disabled' : '') + '"><input type="radio" name="ship" value="' + k + '"' + ((k === cur && !off) || (!document.querySelector('input[name=ship]') && idx === 0) ? ' checked' : '') + (off ? ' disabled' : '') + '>' +
-      '<div><div class="t">' + SHIPPING[k].label + '</div><div class="d">' + (off ? 'Недоступно для такої ваги посилки' : 'Доставка ' + SHIPPING[k].days[0] + '–' + SHIPPING[k].days[1] + ' дні після відправки') + '</div></div>' +
-      '<div class="pr">' + (off ? '' : '≈ ' + money(c)) + '</div></label>';
+      '<div><div class="t">' + SHIPPING[k].label + '</div><div class="d">' + (off ? 'Недоступно для такої ваги посилки' : (SHIPPING[k].pickup ? 'м. Ковель, у робочі години за попередньою домовленістю; готове до видачі в день відправки' : 'Доставка ' + SHIPPING[k].days[0] + '–' + SHIPPING[k].days[1] + ' дні після відправки')) + '</div></div>' +
+      '<div class="pr">' + (off ? '' : (c === 0 ? 'Безкоштовно' : '≈ ' + money(c))) + '</div></label>';
   });
   $('#shipOpts').innerHTML = html;
   if(!document.querySelector('input[name=ship]:checked')){ var f = document.querySelector('input[name=ship]:not([disabled])'); if(f) f.checked = true; }
@@ -292,8 +295,9 @@ function renderShipping(){
 }
 
 function applyMethodUI(){
-  var m = method(), courier = m === 'np_courier';
-  $('#branchBox').style.display = courier ? 'none' : '';
+  var m = method(), courier = m === 'np_courier', pickup = m === 'pickup';
+  $('#cityBox').style.display = pickup ? 'none' : '';
+  $('#branchBox').style.display = courier || pickup ? 'none' : '';
   $('#addrBox').style.display = courier ? '' : 'none';
   $('#lBranch').textContent = m === 'np_locker' ? 'Поштомат *' : (m === 'up_branch' ? 'Відділення Укрпошти (номер або індекс) *' : 'Відділення *');
   $('#fBranch').placeholder = m === 'up_branch' ? 'Напр. 01001' : 'Номер або адреса';
@@ -307,14 +311,15 @@ function renderSummary(){
   $('#sDiscRow').style.display = t.full > t.goods ? '' : 'none';
   $('#sDisc').textContent = '−' + money(t.full - t.goods);
   $('#sShipName').textContent = '(' + SHIPPING[m].short + ')';
-  $('#sShip').textContent = ship === null ? 'розрахує менеджер' : '≈ ' + money(ship);
-  $('#sCodRow').style.display = isCod ? '' : 'none';
+  var pickup = m === 'pickup';
+  $('#sShip').textContent = ship === null ? 'розрахує менеджер' : (ship === 0 ? 'безкоштовно' : '≈ ' + money(ship));
+  $('#sCodRow').style.display = isCod && cod > 0 ? '' : 'none';
   $('#sCod').textContent = '≈ ' + money(cod);
-  $('#codPrice').textContent = '≈ ' + money(codFee(m, t.goods));
+  $('#codPrice').textContent = pickup ? '0 грн' : '≈ ' + money(codFee(m, t.goods));
   $('#sTotal').textContent = money(t.goods + (ship || 0) + cod);
-  $('#sNote').innerHTML = 'Вартість товарів — <b>' + money(t.goods) + '</b>. Доставку' + (isCod ? ' і комісію за переказ' : '') + ' ви сплачуєте перевізнику при отриманні за його тарифами; суми вказані орієнтовно (посилка ≈ ' + t.kg.toFixed(1).replace('.', ',') + ' кг).';
+  $('#sNote').innerHTML = pickup ? 'Вартість товарів — <b>' + money(t.goods) + '</b>. Самовивіз безкоштовний; адресу та час видачі в м. Ковель узгодить менеджер.' : 'Вартість товарів — <b>' + money(t.goods) + '</b>. Доставку' + (isCod ? ' і комісію за переказ' : '') + ' ви сплачуєте перевізнику при отриманні за його тарифами; суми вказані орієнтовно (посилка ≈ ' + t.kg.toFixed(1).replace('.', ',') + ' кг).';
   var w = deliveryWindow(m);
-  $('#sEta').innerHTML = '📦 Відправка: <b>' + fmtDate(w.ship) + '</b><br>🚚 Орієнтовна доставка: <b>' + fmtShort(w.from) + ' – ' + fmtShort(w.to) + '</b>';
+  $('#sEta').innerHTML = pickup ? '🏬 Готове до видачі: <b>' + fmtDate(w.ship) + '</b> (у робочі години)' : '📦 Відправка: <b>' + fmtDate(w.ship) + '</b><br>🚚 Орієнтовна доставка: <b>' + fmtShort(w.from) + ' – ' + fmtShort(w.to) + '</b>';
 }
 function renderAll(){ renderItems(); if(cart.length){ renderShipping(); renderSummary(); } }
 
@@ -406,6 +411,7 @@ function validate(){
   ok = setErr('fLast', 'eLast', val('fLast') ? '' : 'Вкажіть прізвище') && ok;
   ok = setErr('fPhone', 'ePhone', val('fPhone').replace(/\\D/g, '').length === 12 ? '' : 'Перевірте номер телефону') && ok;
   ok = setErr('fEmail', 'eEmail', !val('fEmail') || /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(val('fEmail')) ? '' : 'Перевірте email') && ok;
+  if(method() === 'pickup') return ok;
   ok = setErr('fCity', 'eCity', val('fCity') ? '' : 'Вкажіть місто') && ok;
   if(courier){
     ok = setErr('fStreet', 'eStreet', val('fStreet') ? '' : 'Вкажіть вулицю') && ok;
@@ -442,12 +448,13 @@ $('#submitBtn').addEventListener('click', function(){
   var t = totals(), m = method(), isCod = pay() === 'cod';
   var ship = shipCost(m, t.kg), cod = isCod ? codFee(m, t.goods) : 0, w = deliveryWindow(m);
   var courier = m === 'np_courier';
-  var address = courier ? val('fStreet') + ', буд. ' + val('fHouse') + (val('fApt') ? ', кв. ' + val('fApt') : '') : val('fBranch');
+  var pickup = m === 'pickup';
+  var address = pickup ? 'Самовивіз, м. Ковель' : courier ? val('fStreet') + ', буд. ' + val('fHouse') + (val('fApt') ? ', кв. ' + val('fApt') : '') : val('fBranch');
   var order = {
     number: orderNumber(), createdAt: new Date().toISOString(),
     name: val('fName') + ' ' + val('fLast'), phone: val('fPhone'), email: val('fEmail'),
-    method: m, methodLabel: SHIPPING[m].label, city: val('fCity'), address: address,
-    pay: isCod ? 'Накладений платіж' : 'Оплата за реквізитами (IBAN)', payIban: !isCod,
+    method: m, methodLabel: SHIPPING[m].label, city: pickup ? 'Ковель' : val('fCity'), address: address,
+    pay: isCod ? (pickup ? 'Оплата при самовивозі' : 'Накладений платіж') : 'Оплата за реквізитами (IBAN)', payIban: !isCod,
     items: cart.map(function(i){ return {id: i.id, name: i.name, qty: i.qty, unit: unitPrice(i.price, t.qty), img: i.img}; }),
     goods: t.goods, discount: t.full - t.goods, ship: ship, cod: cod,
     total: t.goods + (ship || 0) + cod,
@@ -457,14 +464,14 @@ $('#submitBtn').addEventListener('click', function(){
   var lines = order.items.map(function(i){ return '• ' + i.name + ' — ' + i.qty + ' шт × ' + i.unit + ' грн = ' + (i.qty * i.unit) + ' грн'; }).join('\\n');
   var text = 'Нове замовлення NYTKA №' + order.number +
     '\\n\\nІм\\'я: ' + order.name + '\\nТелефон: ' + order.phone + (order.email ? '\\nEmail: ' + order.email : '') +
-    '\\n\\nДоставка: ' + order.methodLabel + '\\nМісто: ' + order.city + '\\n' + (courier ? 'Адреса: ' : (m === 'np_locker' ? 'Поштомат: ' : 'Відділення: ')) + order.address +
+    '\\n\\nДоставка: ' + order.methodLabel + (pickup ? '' : '\\nМісто: ' + order.city + '\\n' + (courier ? 'Адреса: ' : (m === 'np_locker' ? 'Поштомат: ' : 'Відділення: ')) + order.address) +
     '\\nОплата: ' + order.pay +
     (order.comment ? '\\nКоментар: ' + order.comment : '') +
     (order.military ? '\\n🎖 Військовий / волонтер — запросити підтвердження статусу та запропонувати спецціну' : '') +
     '\\n\\n' + lines +
     (order.discount ? '\\nЗнижка за обсяг: −' + order.discount + ' грн' : '') +
     '\\n\\nТовари: ' + order.goods + ' грн' +
-    '\\nДоставка (орієнт.): ' + (ship === null ? 'розрахувати' : ship + ' грн') + (isCod ? '\\nКомісія НП (орієнт.): ' + cod + ' грн' : '');
+    '\\nДоставка (орієнт.): ' + (ship === null ? 'розрахувати' : ship + ' грн') + (cod > 0 ? '\\nКомісія за переказ (орієнт.): ' + cod + ' грн' : '');
 
   var btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Надсилаємо…';
   fetch('/api/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: text.slice(0, 3500)})})
@@ -531,17 +538,18 @@ box.innerHTML =
   '<section class="panel"><h2>Склад замовлення</h2>' + rows +
   '<div class="line" style="margin-top:8px"><span>Товари</span><span>' + money(o.goods) + '</span></div>' +
   (o.discount ? '<div class="line"><span>У т.ч. знижка за обсяг</span><span>−' + money(o.discount) + '</span></div>' : '') +
-  '<div class="line"><span>Доставка (' + esc(o.methodLabel) + ')</span><span>' + (o.ship === null ? 'розрахує менеджер' : '≈ ' + money(o.ship)) + '</span></div>' +
+  '<div class="line"><span>Доставка (' + esc(o.methodLabel) + ')</span><span>' + (o.ship === null ? 'розрахує менеджер' : (o.ship === 0 ? 'безкоштовно' : '≈ ' + money(o.ship))) + '</span></div>' +
   (o.cod ? '<div class="line"><span>Комісія за накладений платіж</span><span>≈ ' + money(o.cod) + '</span></div>' : '') +
   '<div class="line total"><span>Разом орієнтовно</span><span>' + money(o.total) + '</span></div>' +
-  '<p class="note">До сплати за товари — ' + money(o.goods) + '. Доставку' + (o.cod ? ' і комісію' : '') + ' сплачуєте перевізнику за його тарифами.</p></section>' +
+  '<p class="note">До сплати за товари — ' + money(o.goods) + '.' + (o.method === 'pickup' ? '' : ' Доставку' + (o.cod ? ' і комісію' : '') + ' сплачуєте перевізнику за його тарифами.') + '</p></section>' +
   '<section class="panel"><h2>Доставка та оплата</h2>' +
   '<div class="line"><span>Отримувач</span><span>' + esc(o.name) + ', ' + esc(o.phone) + '</span></div>' +
-  '<div class="line"><span>Куди</span><span style="text-align:right">' + esc(o.city) + ', ' + esc(o.address) + '</span></div>' +
+  '<div class="line"><span>' + (o.method === 'pickup' ? 'Отримання' : 'Куди') + '</span><span style="text-align:right">' + (o.method === 'pickup' ? 'Самовивіз, м. Ковель — адресу й час видачі узгодить менеджер' : esc(o.city) + ', ' + esc(o.address)) + '</span></div>' +
   '<div class="line"><span>Оплата</span><span>' + esc(o.pay) + '</span></div>' +
+  (o.method === 'pickup' ? '<div class="line"><span>Готове до видачі</span><span>' + fmtDate(ship) + '</span></div></section>' :
   '<div class="line"><span>Відправка</span><span>' + fmtDate(ship) + '</span></div>' +
-  '<div class="line"><span>Орієнтовна доставка</span><span>' + fmtShort(from) + ' – ' + fmtShort(to) + '</span></div></section>' +
-  '<section class="panel"><h2>Що далі</h2><ol class="steps">' + (o.payIban ? '<li>Оплатіть замовлення за реквізитами вище.</li>' : '') + '<li>Менеджер підтвердить наявність і деталі замовлення в Telegram або телефоном.</li><li>Ми відправимо посилку й надішлемо номер ТТН для відстеження.</li><li>Отримайте замовлення у ' + (o.method === 'np_courier' ? 'кур\\'єра' : 'відділенні / поштоматі') + '.</li></ol>' +
+  '<div class="line"><span>Орієнтовна доставка</span><span>' + fmtShort(from) + ' – ' + fmtShort(to) + '</span></div></section>') +
+  '<section class="panel"><h2>Що далі</h2><ol class="steps">' + (o.payIban ? '<li>Оплатіть замовлення за реквізитами вище.</li>' : '') + '<li>Менеджер підтвердить наявність і деталі замовлення в Telegram або телефоном.</li>' + (o.method === 'pickup' ? '<li>Заберіть замовлення в м. Ковель у погоджений час.</li' : '<li>Ми відправимо посилку й надішлемо номер ТТН для відстеження.</li><li>Отримайте замовлення у ' + (o.method === 'np_courier' ? 'кур\\'єра' : 'відділенні / поштоматі') + '.</li') + '></ol>' +
   '<p style="margin-top:14px">Питання щодо замовлення: <a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram @nytkastore</a> · <a href="tel:+380666914733">+38 (066) 691-47-33</a></p></section>' +
   '<p style="text-align:center"><a class="btn" href="../#catalog">Продовжити покупки</a></p>';
 
@@ -573,7 +581,7 @@ def page(title, desc, canonical, body, js, parts, robots):
     pixels, style, header, footer, noscript = parts
     header = header.replace('href="../../', 'href="../').replace('src="../../', 'src="../')
     header = header.replace('<a href="../#catalog" class="btn">Каталог</a>', '<a href="../#catalog" class="btn">Каталог</a>')
-    footer = footer.replace('href="../../', 'href="../')
+    footer = footer_html("../")
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>

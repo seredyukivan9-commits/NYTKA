@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import MATERIALS, PAGES, SITE, clean_image  # noqa: E402
+from sitedata import footer_html  # noqa: E402
 
 esc = html.escape
 
@@ -45,11 +46,10 @@ def template_parts():
     pixels = re.search(r"<head>\n(.*?<!-- TikTok Pixel Code End -->\n)", src, re.S).group(1)
     style = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
     header = re.search(r'<header class="site-head">.*?</header>', src, re.S).group(0)
-    footer = re.search(r'<footer class="site-foot">.*?</footer>', src, re.S).group(0)
     noscript = re.search(r"<noscript>.*?</noscript>", src, re.S).group(0)
     header = header.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
     header = header.replace(' aria-current="page"', "")
-    footer = footer.replace('href="../', 'href="../../')
+    footer = footer_html("../../")
     return pixels, style, header, footer, noscript
 
 
@@ -279,9 +279,9 @@ def build_page(p, siblings, parts):
       </div>
 {buy}
       <ul class="info">
-        <li><span class="ic">🚚</span><div><b>Доставка</b>Нова Пошта або Укрпошта по всій Україні. Відправка в день замовлення (у робочі дні), доставка 1–2 дні. Вартість — за тарифами перевізника.</div></li>
+        <li><span class="ic">🚚</span><div><b>Доставка</b>Нова Пошта (відділення, поштомат, кур'єр) або Укрпошта по всій Україні, самовивіз у Ковелі. Відправка в день замовлення (у робочі дні до 17:00), доставка 1–2 дні. Вартість — за тарифами перевізника. <a href="../../oplata-i-dostavka/">Докладніше</a></div></li>
         <li><span class="ic">💳</span><div><b>Оплата</b>Накладений платіж при отриманні або оплата за реквізитами (IBAN) — реквізити й сума з’являться одразу після оформлення замовлення.</div></li>
-        <li><span class="ic">↩️</span><div><b>Гарантія та повернення</b>Повернення протягом 14 днів згідно із Законом «Про захист прав споживачів». У разі браку — напишіть нам у <a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram</a>, вирішимо питання. <a href="../../oferta/">Умови</a></div></li>
+        <li><span class="ic">↩️</span><div><b>Гарантія та повернення</b>Повернення протягом 14 днів згідно із Законом «Про захист прав споживачів». У разі браку — напишіть нам у <a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram</a>, вирішимо питання. <a href="../../garantiya-ta-povernennya/">Умови гарантії</a></div></li>
       </ul>
     </div>
   </div>

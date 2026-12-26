@@ -87,6 +87,7 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
   <p>Ціни на сайті вказані в гривнях і включають ПДВ (якщо застосовується відповідно до системи оподаткування Продавця). Оплата здійснюється одним із способів:</p>
   <ul>
     <li>накладений платіж — під час отримання замовлення у відділенні, поштоматі або в кур'єра; перевізник стягує з покупця комісію за грошовий переказ за своїми тарифами;</li>
+    <li>оплата при самовивозі — під час отримання замовлення в м. Ковель, без комісій;</li>
     <li>оплата за реквізитами на рахунок ФОП (IBAN) — реквізити отримувача, IBAN, призначення платежу з номером замовлення та сума до оплати автоматично відображаються на сайті одразу після оформлення замовлення; сума до оплати включає вартість товарів, доставка сплачується перевізнику при отриманні; відправка здійснюється після зарахування оплати.</li>
   </ul>
 
@@ -98,6 +99,7 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
         <li>Нова Пошта — до поштомату (для посилок, що відповідають обмеженням поштомату за вагою та розміром);</li>
         <li>Нова Пошта — кур'єром за адресою;</li>
         <li>Укрпошта — до відділення;</li>
+        <li>самовивіз у м. Ковель (Волинська обл.) — безкоштовно, у робочі години за попередньою домовленістю;</li>
       </ul>
     </li>
     <li>замовлення, підтверджені в робочий день до 17:00, передаються перевізнику того ж дня; підтверджені пізніше або у вихідні — наступного робочого дня;</li>
@@ -105,10 +107,9 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
     <li>вартість доставки визначається тарифами перевізника і сплачується покупцем при отриманні, якщо інше не узгоджено окремо; вартість, що показується на сайті до підтвердження замовлення, є орієнтовною.</li>
   </ul>
 
-  <h2 id="povernennya">5. Повернення та обмін</h2>
-  <p>Покупець має право повернути товар належної якості протягом <b>14 днів</b> з моменту отримання, якщо товар не було у використанні, збережено його товарний вигляд, упаковку та споживчі властивості — відповідно до Закону України «Про захист прав споживачів».</p>
-  <p>Зворотну доставку товару при поверненні оплачує покупець. Щоб ініціювати повернення, напишіть у Telegram <a href="https://t.me/nytkastore" target="_blank" rel="noopener">@nytkastore</a> із номером замовлення та причиною повернення.</p>
-  <p>У разі браку чи пересортиці з вини Продавця — умови повернення узгоджуються індивідуально.</p>
+  <h2 id="povernennya">5. Гарантія, обмін та повернення</h2>
+  <p>Гарантійний строк на товар — 6 місяців з дня отримання за умови належного зберігання. Покупець має право обміняти або повернути товар належної якості протягом 14 днів з дня отримання, не рахуючи дня покупки, якщо товар не використовувався, збережено його товарний вигляд і заводську герметичну упаковку; зворотну доставку в такому разі оплачує покупець. Товар неналежної якості Продавець замінює або повертає за нього кошти за вибором покупця, витрати на доставку несе Продавець. Кошти повертаються протягом 7 календарних днів банківським переказом на реквізити, вказані покупцем.</p>
+  <p>Повні умови, перелік гарантійних випадків, покрокова процедура та адреса для повернення — на сторінці <a href="../garantiya-ta-povernennya/">«Гарантія, обмін і повернення»</a>. Звернення: Telegram @nytkastore, nytkafilament@gmail.com, +38 (066) 691-47-33.</p>
 
   <h2>6. Відповідальність сторін</h2>
   <p>Продавець відповідає за відповідність товару опису на сайті та за своєчасну передачу замовлення перевізнику. Продавець не несе відповідальності за затримки доставки з вини перевізника.</p>
@@ -120,16 +121,61 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:va
     <p style="margin-bottom:4px">РНОКПП: 2980511506</p>
     <p style="margin-bottom:4px">IBAN: UA803052990000026006030823317</p>
     <p style="margin-bottom:4px">Банк: АТ КБ «ПриватБанк»</p>
+    <p style="margin-bottom:4px">Адреса: Україна, Волинська обл., м. Ковель</p>
     <p style="margin-bottom:4px">Телефон: <a href="tel:+380666914733">+38 (066) 691-47-33</a></p>
+    <p style="margin-bottom:4px">Email: <a href="mailto:nytkafilament@gmail.com">nytkafilament@gmail.com</a></p>
     <p style="margin-bottom:0">Telegram: <a href="https://t.me/nytkastore" target="_blank" rel="noopener">@nytkastore</a></p>
   </div>
 
   <p><a href="../privacy-policy/">Політика конфіденційності →</a></p>
 </main>
 
-<footer>
-  <div class="container">© 2026 NYTKA. <a href="../">На головну</a></div>
+<!-- NYTKA FOOTER -->
+<style>
+.nfoot{border-top:1px solid rgba(255,255,255,.08);background:#050505;color:#A5A8B3;font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;padding:40px 0 28px;margin-top:40px}
+.nfoot .nf-wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nfoot .nf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 40px;margin-bottom:26px}
+.nfoot h4{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px}
+.nfoot ul{list-style:none;margin:0;padding:0}
+.nfoot li{margin:0 0 7px}
+.nfoot a{color:#A5A8B3;text-decoration:none}
+.nfoot a:hover{color:#fff}
+.nfoot .nf-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:13px}
+</style>
+<footer class="nfoot">
+  <div class="nf-wrap">
+    <div class="nf-cols">
+      <div><h4>Каталог</h4><ul>
+        <li><a href="../petg-filament/">PETG філамент</a></li>
+        <li><a href="../pla-filament/">PLA філамент</a></li>
+        <li><a href="../#catalog">Усі товари</a></li>
+        <li><a href="../opt/">Опт і спецціни для ЗСУ</a></li>
+        <li><a href="../blog/">Блог</a></li>
+      </ul></div>
+      <div><h4>Покупцям</h4><ul>
+        <li><a href="../oplata-i-dostavka/">Оплата і доставка</a></li>
+        <li><a href="../garantiya-ta-povernennya/">Гарантія, обмін і повернення</a></li>
+        <li><a href="../cart/">Кошик</a></li>
+        <li><a href="../oferta/">Публічна оферта</a></li>
+        <li><a href="../privacy-policy/">Політика конфіденційності</a></li>
+      </ul></div>
+      <div><h4>Компанія</h4><ul>
+        <li><a href="../pro-nas/">Про нас</a></li>
+        <li><a href="../kontakty/">Контакти</a></li>
+        <li><a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.instagram.com/nytka.filament" target="_blank" rel="noopener">Instagram</a></li>
+      </ul></div>
+      <div><h4>Контакти</h4><ul>
+        <li><a href="tel:+380666914733">+38 (066) 691-47-33</a></li>
+        <li><a href="mailto:nytkafilament@gmail.com">nytkafilament@gmail.com</a></li>
+        <li>м. Ковель, Волинська обл.</li>
+        <li>Пн–Пт: 9:00–18:00<br>Сб: 10:00–15:00<br>Нд: вихідний</li>
+      </ul></div>
+    </div>
+    <div class="nf-bottom">© 2026 NYTKA — філамент для 3D-друку з доставкою по Україні. ФОП Середюк Ірина Валентинівна, РНОКПП 2980511506.</div>
+  </div>
 </footer>
+<!-- /NYTKA FOOTER -->
 
 </body>
 </html>

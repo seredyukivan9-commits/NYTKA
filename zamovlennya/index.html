@@ -187,21 +187,57 @@ button.btn[disabled]{opacity:.6;cursor:wait}
   <div id="ok"></div>
 </main>
 
-<footer class="site-foot">
-  <div class="container">
-    <div class="cols">
-      <div><h4>Каталог</h4><ul><li><a href="../pla-filament/">PLA філамент</a></li><li><a href="../petg-filament/">PETG філамент</a></li><li><a href="../#catalog">Усі товари</a></li><li><a href="../opt/">Опт і спецціни для ЗСУ</a></li></ul></div>
-      <div><h4>Корисне</h4><ul><li><a href="../blog/petg-vs-pla/">PETG vs PLA</a></li><li><a href="../blog/yak-zberigaty-filament/">Як зберігати філамент</a></li><li><a href="../blog/filament-ne-drukuetsya/">Філамент не друкується</a></li></ul></div>
-      <div><h4>Контакти</h4><ul><li><a href="tel:+380666914733">+38 (066) 691-47-33</a></li><li><a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram @nytkastore</a></li><li><a href="../oferta/#dostavka">Доставка і оплата</a></li></ul></div>
+<!-- NYTKA FOOTER -->
+<style>
+.nfoot{border-top:1px solid rgba(255,255,255,.08);background:#050505;color:#A5A8B3;font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;padding:40px 0 28px;margin-top:40px}
+.nfoot .nf-wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nfoot .nf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 40px;margin-bottom:26px}
+.nfoot h4{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px}
+.nfoot ul{list-style:none;margin:0;padding:0}
+.nfoot li{margin:0 0 7px}
+.nfoot a{color:#A5A8B3;text-decoration:none}
+.nfoot a:hover{color:#fff}
+.nfoot .nf-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:13px}
+</style>
+<footer class="nfoot">
+  <div class="nf-wrap">
+    <div class="nf-cols">
+      <div><h4>Каталог</h4><ul>
+        <li><a href="../petg-filament/">PETG філамент</a></li>
+        <li><a href="../pla-filament/">PLA філамент</a></li>
+        <li><a href="../#catalog">Усі товари</a></li>
+        <li><a href="../opt/">Опт і спецціни для ЗСУ</a></li>
+        <li><a href="../blog/">Блог</a></li>
+      </ul></div>
+      <div><h4>Покупцям</h4><ul>
+        <li><a href="../oplata-i-dostavka/">Оплата і доставка</a></li>
+        <li><a href="../garantiya-ta-povernennya/">Гарантія, обмін і повернення</a></li>
+        <li><a href="../cart/">Кошик</a></li>
+        <li><a href="../oferta/">Публічна оферта</a></li>
+        <li><a href="../privacy-policy/">Політика конфіденційності</a></li>
+      </ul></div>
+      <div><h4>Компанія</h4><ul>
+        <li><a href="../pro-nas/">Про нас</a></li>
+        <li><a href="../kontakty/">Контакти</a></li>
+        <li><a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.instagram.com/nytka.filament" target="_blank" rel="noopener">Instagram</a></li>
+      </ul></div>
+      <div><h4>Контакти</h4><ul>
+        <li><a href="tel:+380666914733">+38 (066) 691-47-33</a></li>
+        <li><a href="mailto:nytkafilament@gmail.com">nytkafilament@gmail.com</a></li>
+        <li>м. Ковель, Волинська обл.</li>
+        <li>Пн–Пт: 9:00–18:00<br>Сб: 10:00–15:00<br>Нд: вихідний</li>
+      </ul></div>
     </div>
-    © 2026 NYTKA — філамент для 3D-принтера з доставкою по Україні. <a href="../privacy-policy/">Політика конфіденційності</a> · <a href="../oferta/">Публічна оферта</a>
+    <div class="nf-bottom">© 2026 NYTKA — філамент для 3D-друку з доставкою по Україні. ФОП Середюк Ірина Валентинівна, РНОКПП 2980511506.</div>
   </div>
 </footer>
+<!-- /NYTKA FOOTER -->
 
 <script>
 (function(){
 
-var SHIPPING = {"np_branch": {"label": "Нова Пошта — відділення", "short": "Відділення НП", "tiers": [[2, 80], [10, 120], [30, 180]], "cod": [20, 0.02], "days": [1, 2]}, "np_locker": {"label": "Нова Пошта — поштомат", "short": "Поштомат НП", "tiers": [[2, 80], [10, 120], [20, 150]], "cod": [20, 0.02], "days": [1, 2]}, "np_courier": {"label": "Нова Пошта — кур'єр за адресою", "short": "Кур'єр НП", "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]}, "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта", "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]}};
+var SHIPPING = {"np_branch": {"label": "Нова Пошта — відділення", "short": "Відділення НП", "tiers": [[2, 80], [10, 120], [30, 180]], "cod": [20, 0.02], "days": [1, 2]}, "np_locker": {"label": "Нова Пошта — поштомат", "short": "Поштомат НП", "tiers": [[2, 80], [10, 120], [20, 150]], "cod": [20, 0.02], "days": [1, 2]}, "np_courier": {"label": "Нова Пошта — кур'єр за адресою", "short": "Кур'єр НП", "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]}, "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта", "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]}, "pickup": {"label": "Самовивіз — м. Ковель", "short": "Самовивіз", "pickup": true, "tiers": [[1000, 0]], "cod": [0, 0], "days": [0, 0]}};
 var PRODUCTS = {"pla-blk": {"price": 350, "inStock": false, "url": "pla-filament/pla-plus-chornyi/", "kg": 1.0}, "petg-clr": {"price": 950, "inStock": false, "url": "petg-filament/prozoryi/", "kg": 3.0}, "petg-blk": {"price": 950, "inStock": true, "url": "petg-filament/chornyi/", "kg": 3.0}, "petg-red": {"price": 950, "inStock": false, "url": "petg-filament/chervonyi/", "kg": 3.0}, "petg-khaki": {"price": 950, "inStock": true, "url": "petg-filament/khaki/", "kg": 3.0}, "petg-graphite": {"price": 950, "inStock": true, "url": "petg-filament/siryi-grafit/", "kg": 3.0}, "pla-gld": {"price": 410, "inStock": false, "url": "pla-filament/pla-silk-zolotyi/", "kg": 1.0}};
 var VOLUME_TIERS = [{"min": 10, "price": 900}];
 var PACKAGING_KG = 0.3, CUTOFF_HOUR = 17;
@@ -259,17 +295,18 @@ box.innerHTML =
   '<section class="panel"><h2>Склад замовлення</h2>' + rows +
   '<div class="line" style="margin-top:8px"><span>Товари</span><span>' + money(o.goods) + '</span></div>' +
   (o.discount ? '<div class="line"><span>У т.ч. знижка за обсяг</span><span>−' + money(o.discount) + '</span></div>' : '') +
-  '<div class="line"><span>Доставка (' + esc(o.methodLabel) + ')</span><span>' + (o.ship === null ? 'розрахує менеджер' : '≈ ' + money(o.ship)) + '</span></div>' +
+  '<div class="line"><span>Доставка (' + esc(o.methodLabel) + ')</span><span>' + (o.ship === null ? 'розрахує менеджер' : (o.ship === 0 ? 'безкоштовно' : '≈ ' + money(o.ship))) + '</span></div>' +
   (o.cod ? '<div class="line"><span>Комісія за накладений платіж</span><span>≈ ' + money(o.cod) + '</span></div>' : '') +
   '<div class="line total"><span>Разом орієнтовно</span><span>' + money(o.total) + '</span></div>' +
-  '<p class="note">До сплати за товари — ' + money(o.goods) + '. Доставку' + (o.cod ? ' і комісію' : '') + ' сплачуєте перевізнику за його тарифами.</p></section>' +
+  '<p class="note">До сплати за товари — ' + money(o.goods) + '.' + (o.method === 'pickup' ? '' : ' Доставку' + (o.cod ? ' і комісію' : '') + ' сплачуєте перевізнику за його тарифами.') + '</p></section>' +
   '<section class="panel"><h2>Доставка та оплата</h2>' +
   '<div class="line"><span>Отримувач</span><span>' + esc(o.name) + ', ' + esc(o.phone) + '</span></div>' +
-  '<div class="line"><span>Куди</span><span style="text-align:right">' + esc(o.city) + ', ' + esc(o.address) + '</span></div>' +
+  '<div class="line"><span>' + (o.method === 'pickup' ? 'Отримання' : 'Куди') + '</span><span style="text-align:right">' + (o.method === 'pickup' ? 'Самовивіз, м. Ковель — адресу й час видачі узгодить менеджер' : esc(o.city) + ', ' + esc(o.address)) + '</span></div>' +
   '<div class="line"><span>Оплата</span><span>' + esc(o.pay) + '</span></div>' +
+  (o.method === 'pickup' ? '<div class="line"><span>Готове до видачі</span><span>' + fmtDate(ship) + '</span></div></section>' :
   '<div class="line"><span>Відправка</span><span>' + fmtDate(ship) + '</span></div>' +
-  '<div class="line"><span>Орієнтовна доставка</span><span>' + fmtShort(from) + ' – ' + fmtShort(to) + '</span></div></section>' +
-  '<section class="panel"><h2>Що далі</h2><ol class="steps">' + (o.payIban ? '<li>Оплатіть замовлення за реквізитами вище.</li>' : '') + '<li>Менеджер підтвердить наявність і деталі замовлення в Telegram або телефоном.</li><li>Ми відправимо посилку й надішлемо номер ТТН для відстеження.</li><li>Отримайте замовлення у ' + (o.method === 'np_courier' ? 'кур\'єра' : 'відділенні / поштоматі') + '.</li></ol>' +
+  '<div class="line"><span>Орієнтовна доставка</span><span>' + fmtShort(from) + ' – ' + fmtShort(to) + '</span></div></section>') +
+  '<section class="panel"><h2>Що далі</h2><ol class="steps">' + (o.payIban ? '<li>Оплатіть замовлення за реквізитами вище.</li>' : '') + '<li>Менеджер підтвердить наявність і деталі замовлення в Telegram або телефоном.</li>' + (o.method === 'pickup' ? '<li>Заберіть замовлення в м. Ковель у погоджений час.</li' : '<li>Ми відправимо посилку й надішлемо номер ТТН для відстеження.</li><li>Отримайте замовлення у ' + (o.method === 'np_courier' ? 'кур\'єра' : 'відділенні / поштоматі') + '.</li') + '></ol>' +
   '<p style="margin-top:14px">Питання щодо замовлення: <a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram @nytkastore</a> · <a href="tel:+380666914733">+38 (066) 691-47-33</a></p></section>' +
   '<p style="text-align:center"><a class="btn" href="../#catalog">Продовжити покупки</a></p>';
 

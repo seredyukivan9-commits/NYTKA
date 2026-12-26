@@ -210,7 +210,7 @@ button.btn[disabled]{opacity:.6;cursor:wait}
       <section class="panel" id="secDelivery">
         <h2><span class="n">3</span>Доставка</h2>
         <div id="shipOpts"></div>
-        <div class="field suggest"><label for="fCity">Місто або населений пункт *</label><input id="fCity" autocomplete="off" placeholder="Почніть вводити, напр. Київ"><div class="sugg" id="sCity"></div><span class="err" id="eCity"></span></div>
+        <div class="field suggest" id="cityBox"><label for="fCity">Місто або населений пункт *</label><input id="fCity" autocomplete="off" placeholder="Почніть вводити, напр. Київ"><div class="sugg" id="sCity"></div><span class="err" id="eCity"></span></div>
         <div id="branchBox" class="field suggest"><label for="fBranch" id="lBranch">Відділення *</label><input id="fBranch" autocomplete="off" placeholder="Номер або адреса"><div class="sugg" id="sBranch"></div><span class="err" id="eBranch"></span></div>
         <div id="addrBox" style="display:none">
           <div class="row3">
@@ -223,7 +223,7 @@ button.btn[disabled]{opacity:.6;cursor:wait}
 
       <section class="panel" id="secPay">
         <h2><span class="n">4</span>Оплата</h2>
-        <label class="opt"><input type="radio" name="pay" value="cod" checked><div><div class="t">Накладений платіж</div><div class="d">Оплата при отриманні у відділенні чи кур'єру. Перевізник бере комісію за грошовий переказ.</div></div><div class="pr" id="codPrice"></div></label>
+        <label class="opt"><input type="radio" name="pay" value="cod" checked><div><div class="t">Накладений платіж / оплата при отриманні</div><div class="d">У відділенні чи кур'єру — перевізник бере комісію за грошовий переказ. При самовивозі — без комісії.</div></div><div class="pr" id="codPrice"></div></label>
         <label class="opt"><input type="radio" name="pay" value="iban"><div><div class="t">Оплата за реквізитами (IBAN)</div><div class="d">Реквізити, IBAN, призначення платежу та сума з’являться одразу після оформлення замовлення. Без комісії перевізника, відправка після зарахування оплати.</div></div><div class="pr">0 грн</div></label>
       </section>
 
@@ -254,21 +254,57 @@ button.btn[disabled]{opacity:.6;cursor:wait}
   </div>
 </main>
 
-<footer class="site-foot">
-  <div class="container">
-    <div class="cols">
-      <div><h4>Каталог</h4><ul><li><a href="../pla-filament/">PLA філамент</a></li><li><a href="../petg-filament/">PETG філамент</a></li><li><a href="../#catalog">Усі товари</a></li><li><a href="../opt/">Опт і спецціни для ЗСУ</a></li></ul></div>
-      <div><h4>Корисне</h4><ul><li><a href="../blog/petg-vs-pla/">PETG vs PLA</a></li><li><a href="../blog/yak-zberigaty-filament/">Як зберігати філамент</a></li><li><a href="../blog/filament-ne-drukuetsya/">Філамент не друкується</a></li></ul></div>
-      <div><h4>Контакти</h4><ul><li><a href="tel:+380666914733">+38 (066) 691-47-33</a></li><li><a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram @nytkastore</a></li><li><a href="../oferta/#dostavka">Доставка і оплата</a></li></ul></div>
+<!-- NYTKA FOOTER -->
+<style>
+.nfoot{border-top:1px solid rgba(255,255,255,.08);background:#050505;color:#A5A8B3;font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;padding:40px 0 28px;margin-top:40px}
+.nfoot .nf-wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nfoot .nf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 40px;margin-bottom:26px}
+.nfoot h4{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px}
+.nfoot ul{list-style:none;margin:0;padding:0}
+.nfoot li{margin:0 0 7px}
+.nfoot a{color:#A5A8B3;text-decoration:none}
+.nfoot a:hover{color:#fff}
+.nfoot .nf-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:13px}
+</style>
+<footer class="nfoot">
+  <div class="nf-wrap">
+    <div class="nf-cols">
+      <div><h4>Каталог</h4><ul>
+        <li><a href="../petg-filament/">PETG філамент</a></li>
+        <li><a href="../pla-filament/">PLA філамент</a></li>
+        <li><a href="../#catalog">Усі товари</a></li>
+        <li><a href="../opt/">Опт і спецціни для ЗСУ</a></li>
+        <li><a href="../blog/">Блог</a></li>
+      </ul></div>
+      <div><h4>Покупцям</h4><ul>
+        <li><a href="../oplata-i-dostavka/">Оплата і доставка</a></li>
+        <li><a href="../garantiya-ta-povernennya/">Гарантія, обмін і повернення</a></li>
+        <li><a href="../cart/">Кошик</a></li>
+        <li><a href="../oferta/">Публічна оферта</a></li>
+        <li><a href="../privacy-policy/">Політика конфіденційності</a></li>
+      </ul></div>
+      <div><h4>Компанія</h4><ul>
+        <li><a href="../pro-nas/">Про нас</a></li>
+        <li><a href="../kontakty/">Контакти</a></li>
+        <li><a href="https://t.me/nytkastore" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.instagram.com/nytka.filament" target="_blank" rel="noopener">Instagram</a></li>
+      </ul></div>
+      <div><h4>Контакти</h4><ul>
+        <li><a href="tel:+380666914733">+38 (066) 691-47-33</a></li>
+        <li><a href="mailto:nytkafilament@gmail.com">nytkafilament@gmail.com</a></li>
+        <li>м. Ковель, Волинська обл.</li>
+        <li>Пн–Пт: 9:00–18:00<br>Сб: 10:00–15:00<br>Нд: вихідний</li>
+      </ul></div>
     </div>
-    © 2026 NYTKA — філамент для 3D-принтера з доставкою по Україні. <a href="../privacy-policy/">Політика конфіденційності</a> · <a href="../oferta/">Публічна оферта</a>
+    <div class="nf-bottom">© 2026 NYTKA — філамент для 3D-друку з доставкою по Україні. ФОП Середюк Ірина Валентинівна, РНОКПП 2980511506.</div>
   </div>
 </footer>
+<!-- /NYTKA FOOTER -->
 
 <script>
 (function(){
 
-var SHIPPING = {"np_branch": {"label": "Нова Пошта — відділення", "short": "Відділення НП", "tiers": [[2, 80], [10, 120], [30, 180]], "cod": [20, 0.02], "days": [1, 2]}, "np_locker": {"label": "Нова Пошта — поштомат", "short": "Поштомат НП", "tiers": [[2, 80], [10, 120], [20, 150]], "cod": [20, 0.02], "days": [1, 2]}, "np_courier": {"label": "Нова Пошта — кур'єр за адресою", "short": "Кур'єр НП", "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]}, "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта", "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]}};
+var SHIPPING = {"np_branch": {"label": "Нова Пошта — відділення", "short": "Відділення НП", "tiers": [[2, 80], [10, 120], [30, 180]], "cod": [20, 0.02], "days": [1, 2]}, "np_locker": {"label": "Нова Пошта — поштомат", "short": "Поштомат НП", "tiers": [[2, 80], [10, 120], [20, 150]], "cod": [20, 0.02], "days": [1, 2]}, "np_courier": {"label": "Нова Пошта — кур'єр за адресою", "short": "Кур'єр НП", "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]}, "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта", "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]}, "pickup": {"label": "Самовивіз — м. Ковель", "short": "Самовивіз", "pickup": true, "tiers": [[1000, 0]], "cod": [0, 0], "days": [0, 0]}};
 var PRODUCTS = {"pla-blk": {"price": 350, "inStock": false, "url": "pla-filament/pla-plus-chornyi/", "kg": 1.0}, "petg-clr": {"price": 950, "inStock": false, "url": "petg-filament/prozoryi/", "kg": 3.0}, "petg-blk": {"price": 950, "inStock": true, "url": "petg-filament/chornyi/", "kg": 3.0}, "petg-red": {"price": 950, "inStock": false, "url": "petg-filament/chervonyi/", "kg": 3.0}, "petg-khaki": {"price": 950, "inStock": true, "url": "petg-filament/khaki/", "kg": 3.0}, "petg-graphite": {"price": 950, "inStock": true, "url": "petg-filament/siryi-grafit/", "kg": 3.0}, "pla-gld": {"price": 410, "inStock": false, "url": "pla-filament/pla-silk-zolotyi/", "kg": 1.0}};
 var VOLUME_TIERS = [{"min": 10, "price": 900}];
 var PACKAGING_KG = 0.3, CUTOFF_HOUR = 17;
@@ -342,8 +378,8 @@ function renderShipping(){
   Object.keys(SHIPPING).forEach(function(k, idx){
     var c = shipCost(k, t.kg), off = c === null;
     html += '<label class="opt' + (off ? ' disabled' : '') + '"><input type="radio" name="ship" value="' + k + '"' + ((k === cur && !off) || (!document.querySelector('input[name=ship]') && idx === 0) ? ' checked' : '') + (off ? ' disabled' : '') + '>' +
-      '<div><div class="t">' + SHIPPING[k].label + '</div><div class="d">' + (off ? 'Недоступно для такої ваги посилки' : 'Доставка ' + SHIPPING[k].days[0] + '–' + SHIPPING[k].days[1] + ' дні після відправки') + '</div></div>' +
-      '<div class="pr">' + (off ? '' : '≈ ' + money(c)) + '</div></label>';
+      '<div><div class="t">' + SHIPPING[k].label + '</div><div class="d">' + (off ? 'Недоступно для такої ваги посилки' : (SHIPPING[k].pickup ? 'м. Ковель, у робочі години за попередньою домовленістю; готове до видачі в день відправки' : 'Доставка ' + SHIPPING[k].days[0] + '–' + SHIPPING[k].days[1] + ' дні після відправки')) + '</div></div>' +
+      '<div class="pr">' + (off ? '' : (c === 0 ? 'Безкоштовно' : '≈ ' + money(c))) + '</div></label>';
   });
   $('#shipOpts').innerHTML = html;
   if(!document.querySelector('input[name=ship]:checked')){ var f = document.querySelector('input[name=ship]:not([disabled])'); if(f) f.checked = true; }
@@ -351,8 +387,9 @@ function renderShipping(){
 }
 
 function applyMethodUI(){
-  var m = method(), courier = m === 'np_courier';
-  $('#branchBox').style.display = courier ? 'none' : '';
+  var m = method(), courier = m === 'np_courier', pickup = m === 'pickup';
+  $('#cityBox').style.display = pickup ? 'none' : '';
+  $('#branchBox').style.display = courier || pickup ? 'none' : '';
   $('#addrBox').style.display = courier ? '' : 'none';
   $('#lBranch').textContent = m === 'np_locker' ? 'Поштомат *' : (m === 'up_branch' ? 'Відділення Укрпошти (номер або індекс) *' : 'Відділення *');
   $('#fBranch').placeholder = m === 'up_branch' ? 'Напр. 01001' : 'Номер або адреса';
@@ -366,14 +403,15 @@ function renderSummary(){
   $('#sDiscRow').style.display = t.full > t.goods ? '' : 'none';
   $('#sDisc').textContent = '−' + money(t.full - t.goods);
   $('#sShipName').textContent = '(' + SHIPPING[m].short + ')';
-  $('#sShip').textContent = ship === null ? 'розрахує менеджер' : '≈ ' + money(ship);
-  $('#sCodRow').style.display = isCod ? '' : 'none';
+  var pickup = m === 'pickup';
+  $('#sShip').textContent = ship === null ? 'розрахує менеджер' : (ship === 0 ? 'безкоштовно' : '≈ ' + money(ship));
+  $('#sCodRow').style.display = isCod && cod > 0 ? '' : 'none';
   $('#sCod').textContent = '≈ ' + money(cod);
-  $('#codPrice').textContent = '≈ ' + money(codFee(m, t.goods));
+  $('#codPrice').textContent = pickup ? '0 грн' : '≈ ' + money(codFee(m, t.goods));
   $('#sTotal').textContent = money(t.goods + (ship || 0) + cod);
-  $('#sNote').innerHTML = 'Вартість товарів — <b>' + money(t.goods) + '</b>. Доставку' + (isCod ? ' і комісію за переказ' : '') + ' ви сплачуєте перевізнику при отриманні за його тарифами; суми вказані орієнтовно (посилка ≈ ' + t.kg.toFixed(1).replace('.', ',') + ' кг).';
+  $('#sNote').innerHTML = pickup ? 'Вартість товарів — <b>' + money(t.goods) + '</b>. Самовивіз безкоштовний; адресу та час видачі в м. Ковель узгодить менеджер.' : 'Вартість товарів — <b>' + money(t.goods) + '</b>. Доставку' + (isCod ? ' і комісію за переказ' : '') + ' ви сплачуєте перевізнику при отриманні за його тарифами; суми вказані орієнтовно (посилка ≈ ' + t.kg.toFixed(1).replace('.', ',') + ' кг).';
   var w = deliveryWindow(m);
-  $('#sEta').innerHTML = '📦 Відправка: <b>' + fmtDate(w.ship) + '</b><br>🚚 Орієнтовна доставка: <b>' + fmtShort(w.from) + ' – ' + fmtShort(w.to) + '</b>';
+  $('#sEta').innerHTML = pickup ? '🏬 Готове до видачі: <b>' + fmtDate(w.ship) + '</b> (у робочі години)' : '📦 Відправка: <b>' + fmtDate(w.ship) + '</b><br>🚚 Орієнтовна доставка: <b>' + fmtShort(w.from) + ' – ' + fmtShort(w.to) + '</b>';
 }
 function renderAll(){ renderItems(); if(cart.length){ renderShipping(); renderSummary(); } }
 
@@ -465,6 +503,7 @@ function validate(){
   ok = setErr('fLast', 'eLast', val('fLast') ? '' : 'Вкажіть прізвище') && ok;
   ok = setErr('fPhone', 'ePhone', val('fPhone').replace(/\D/g, '').length === 12 ? '' : 'Перевірте номер телефону') && ok;
   ok = setErr('fEmail', 'eEmail', !val('fEmail') || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('fEmail')) ? '' : 'Перевірте email') && ok;
+  if(method() === 'pickup') return ok;
   ok = setErr('fCity', 'eCity', val('fCity') ? '' : 'Вкажіть місто') && ok;
   if(courier){
     ok = setErr('fStreet', 'eStreet', val('fStreet') ? '' : 'Вкажіть вулицю') && ok;
@@ -501,12 +540,13 @@ $('#submitBtn').addEventListener('click', function(){
   var t = totals(), m = method(), isCod = pay() === 'cod';
   var ship = shipCost(m, t.kg), cod = isCod ? codFee(m, t.goods) : 0, w = deliveryWindow(m);
   var courier = m === 'np_courier';
-  var address = courier ? val('fStreet') + ', буд. ' + val('fHouse') + (val('fApt') ? ', кв. ' + val('fApt') : '') : val('fBranch');
+  var pickup = m === 'pickup';
+  var address = pickup ? 'Самовивіз, м. Ковель' : courier ? val('fStreet') + ', буд. ' + val('fHouse') + (val('fApt') ? ', кв. ' + val('fApt') : '') : val('fBranch');
   var order = {
     number: orderNumber(), createdAt: new Date().toISOString(),
     name: val('fName') + ' ' + val('fLast'), phone: val('fPhone'), email: val('fEmail'),
-    method: m, methodLabel: SHIPPING[m].label, city: val('fCity'), address: address,
-    pay: isCod ? 'Накладений платіж' : 'Оплата за реквізитами (IBAN)', payIban: !isCod,
+    method: m, methodLabel: SHIPPING[m].label, city: pickup ? 'Ковель' : val('fCity'), address: address,
+    pay: isCod ? (pickup ? 'Оплата при самовивозі' : 'Накладений платіж') : 'Оплата за реквізитами (IBAN)', payIban: !isCod,
     items: cart.map(function(i){ return {id: i.id, name: i.name, qty: i.qty, unit: unitPrice(i.price, t.qty), img: i.img}; }),
     goods: t.goods, discount: t.full - t.goods, ship: ship, cod: cod,
     total: t.goods + (ship || 0) + cod,
@@ -516,14 +556,14 @@ $('#submitBtn').addEventListener('click', function(){
   var lines = order.items.map(function(i){ return '• ' + i.name + ' — ' + i.qty + ' шт × ' + i.unit + ' грн = ' + (i.qty * i.unit) + ' грн'; }).join('\n');
   var text = 'Нове замовлення NYTKA №' + order.number +
     '\n\nІм\'я: ' + order.name + '\nТелефон: ' + order.phone + (order.email ? '\nEmail: ' + order.email : '') +
-    '\n\nДоставка: ' + order.methodLabel + '\nМісто: ' + order.city + '\n' + (courier ? 'Адреса: ' : (m === 'np_locker' ? 'Поштомат: ' : 'Відділення: ')) + order.address +
+    '\n\nДоставка: ' + order.methodLabel + (pickup ? '' : '\nМісто: ' + order.city + '\n' + (courier ? 'Адреса: ' : (m === 'np_locker' ? 'Поштомат: ' : 'Відділення: ')) + order.address) +
     '\nОплата: ' + order.pay +
     (order.comment ? '\nКоментар: ' + order.comment : '') +
     (order.military ? '\n🎖 Військовий / волонтер — запросити підтвердження статусу та запропонувати спецціну' : '') +
     '\n\n' + lines +
     (order.discount ? '\nЗнижка за обсяг: −' + order.discount + ' грн' : '') +
     '\n\nТовари: ' + order.goods + ' грн' +
-    '\nДоставка (орієнт.): ' + (ship === null ? 'розрахувати' : ship + ' грн') + (isCod ? '\nКомісія НП (орієнт.): ' + cod + ' грн' : '');
+    '\nДоставка (орієнт.): ' + (ship === null ? 'розрахувати' : ship + ' грн') + (cod > 0 ? '\nКомісія за переказ (орієнт.): ' + cod + ' грн' : '');
 
   var btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Надсилаємо…';
   fetch('/api/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: text.slice(0, 3500)})})
