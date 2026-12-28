@@ -4,7 +4,7 @@
 <!-- NYTKA ANALYTICS -->
 <script>
 window.dataLayer = window.dataLayer || [];
-/* GA4 e-commerce: nyTrack('add_to_cart', {currency:'UAH', value:950, items:[{item_id:'petg-blk', ...}]}) */
+/* GA4 e-commerce: nyTrack('add_to_cart', {currency:'UAH', value:950, items:[{item_id:'FL-PETG-BLK', ...}]}) */
 window.nyTrack = function(name, ecommerce){
   try{
     window.dataLayer.push({ecommerce: null});
@@ -252,7 +252,7 @@ button.btn[disabled]{opacity:.6;cursor:wait}
 (function(){
 
 var SHIPPING = {"np_branch": {"label": "Нова Пошта — відділення", "short": "Відділення НП", "tiers": [[2, 80], [10, 120], [30, 180]], "cod": [20, 0.02], "days": [1, 2]}, "np_locker": {"label": "Нова Пошта — поштомат", "short": "Поштомат НП", "tiers": [[2, 80], [10, 120], [20, 150]], "cod": [20, 0.02], "days": [1, 2]}, "np_courier": {"label": "Нова Пошта — кур'єр за адресою", "short": "Кур'єр НП", "tiers": [[2, 125], [10, 170], [30, 240]], "cod": [20, 0.02], "days": [1, 2]}, "up_branch": {"label": "Укрпошта — відділення", "short": "Укрпошта", "tiers": [[2, 55], [10, 75], [30, 110]], "cod": [20, 0.02], "days": [2, 4]}, "pickup": {"label": "Самовивіз — м. Ковель", "short": "Самовивіз", "pickup": true, "tiers": [[1000, 0]], "cod": [0, 0], "days": [0, 0]}};
-var PRODUCTS = {"pla-blk": {"price": 350, "inStock": false, "url": "pla-filament/pla-plus-chornyi/", "kg": 1.0, "cat": "PLA"}, "petg-clr": {"price": 950, "inStock": false, "url": "petg-filament/prozoryi/", "kg": 3.0, "cat": "PETG"}, "petg-blk": {"price": 950, "inStock": true, "url": "petg-filament/chornyi/", "kg": 3.0, "cat": "PETG"}, "petg-red": {"price": 950, "inStock": false, "url": "petg-filament/chervonyi/", "kg": 3.0, "cat": "PETG"}, "petg-khaki": {"price": 950, "inStock": true, "url": "petg-filament/khaki/", "kg": 3.0, "cat": "PETG"}, "petg-graphite": {"price": 950, "inStock": true, "url": "petg-filament/siryi-grafit/", "kg": 3.0, "cat": "PETG"}, "pla-gld": {"price": 410, "inStock": false, "url": "pla-filament/pla-silk-zolotyi/", "kg": 1.0, "cat": "PLA"}};
+var PRODUCTS = {"pla-blk": {"price": 350, "inStock": false, "url": "pla-filament/pla-plus-chornyi/", "kg": 1.0, "cat": "PLA", "sku": "FL-PLA-BLK"}, "petg-clr": {"price": 950, "inStock": false, "url": "petg-filament/prozoryi/", "kg": 3.0, "cat": "PETG", "sku": "FL-PETG-CLR"}, "petg-blk": {"price": 950, "inStock": true, "url": "petg-filament/chornyi/", "kg": 3.0, "cat": "PETG", "sku": "FL-PETG-BLK"}, "petg-red": {"price": 950, "inStock": false, "url": "petg-filament/chervonyi/", "kg": 3.0, "cat": "PETG", "sku": "FL-PETG-RED"}, "petg-khaki": {"price": 950, "inStock": true, "url": "petg-filament/khaki/", "kg": 3.0, "cat": "PETG", "sku": "FL-PETG-KHK"}, "petg-graphite": {"price": 950, "inStock": true, "url": "petg-filament/siryi-grafit/", "kg": 3.0, "cat": "PETG", "sku": "FL-PETG-GRP"}, "pla-gld": {"price": 410, "inStock": false, "url": "pla-filament/pla-silk-zolotyi/", "kg": 1.0, "cat": "PLA", "sku": "FL-PLA-GLD"}};
 var VOLUME_TIERS = [{"min": 10, "price": 900}];
 var PACKAGING_KG = 0.3, CUTOFF_HOUR = 17;
 var PAYEE = {"name": "ФОП Середюк Ірина Валентинівна", "code": "2980511506", "bank": "АТ КБ «ПриватБанк»", "iban": "UA803052990000026006030823317", "vat": "без ПДВ"};
@@ -273,7 +273,7 @@ function deliveryWindow(method, now){
   return {ship: ship, from: addDays(ship, d[0]), to: addDays(ship, d[1])};
 }
 function fmtDate(d){ return d.toLocaleDateString('uk-UA', {weekday:'short', day:'numeric', month:'long'}); }
-function gaItems(list){ return list.map(function(i){ return {item_id: i.id, item_name: i.name, item_brand: 'NYTKA', item_category: (PRODUCTS[i.id] || {}).cat, price: i.unit || i.price, quantity: i.qty}; }); }
+function gaItems(list){ return list.map(function(i){ return {item_id: (PRODUCTS[i.id] || {}).sku || i.id, item_name: i.name, item_brand: 'NYTKA', item_category: (PRODUCTS[i.id] || {}).cat, price: i.unit || i.price, quantity: i.qty}; }); }
 function fmtShort(d){ return d.toLocaleDateString('uk-UA', {day:'numeric', month:'long'}); }
 
 var o = null;

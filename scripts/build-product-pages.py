@@ -216,12 +216,13 @@ def build_page(p, siblings, parts):
     old = f'<span class="old">{p["oldPrice"]} грн</span>' if p.get("oldPrice") else ""
 
     cart_item = {k: p[k] for k in ("id", "name", "price", "meta", "grad", "img", "cat") if k in p}
+    sku = page["sku"]  # = g:id у merchant-feed.xml
     js = f"""<script>
 (function(){{
   var P = {json.dumps(cart_item, ensure_ascii=False)};
   var ev = {{content_ids:[P.id], content_type:'product', content_name:P.name, value:P.price, currency:'UAH'}};
   if(window.fbq) fbq('track','ViewContent', ev);
-  function gaItem(qty){{ return {{item_id:P.id, item_name:P.name, item_brand:'NYTKA', item_category:P.cat, price:P.price, quantity:qty}}; }}
+  function gaItem(qty){{ return {{item_id:'{sku}', item_name:P.name, item_brand:'NYTKA', item_category:P.cat, price:P.price, quantity:qty}}; }}
   if(window.nyTrack) nyTrack('view_item', {{currency:'UAH', value:P.price, items:[gaItem(1)]}});
   if(window.ttq) ttq.track('ViewContent', {{contents:[{{content_id:P.id, content_type:'product', content_name:P.name}}], value:P.price, currency:'UAH'}});
   function getCart(){{ try{{ return JSON.parse(localStorage.getItem('nytka_cart')) || []; }}catch(e){{ return []; }} }}

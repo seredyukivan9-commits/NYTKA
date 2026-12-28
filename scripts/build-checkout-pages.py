@@ -32,6 +32,7 @@ def products_snapshot():
             "price": p["price"], "inStock": p.get("inStock", True),
             "url": PAGES.get(p["id"], {}).get("slug", ""),
             "kg": mat.get("weight_g", 1000) / 1000, "cat": p["cat"],
+            "sku": PAGES.get(p["id"], {}).get("sku", p["id"]),
         }
     return snap
 
@@ -129,7 +130,7 @@ function deliveryWindow(method, now){
   return {ship: ship, from: addDays(ship, d[0]), to: addDays(ship, d[1])};
 }
 function fmtDate(d){ return d.toLocaleDateString('uk-UA', {weekday:'short', day:'numeric', month:'long'}); }
-function gaItems(list){ return list.map(function(i){ return {item_id: i.id, item_name: i.name, item_brand: 'NYTKA', item_category: (PRODUCTS[i.id] || {}).cat, price: i.unit || i.price, quantity: i.qty}; }); }
+function gaItems(list){ return list.map(function(i){ return {item_id: (PRODUCTS[i.id] || {}).sku || i.id, item_name: i.name, item_brand: 'NYTKA', item_category: (PRODUCTS[i.id] || {}).cat, price: i.unit || i.price, quantity: i.qty}; }); }
 function fmtShort(d){ return d.toLocaleDateString('uk-UA', {day:'numeric', month:'long'}); }
 """
 

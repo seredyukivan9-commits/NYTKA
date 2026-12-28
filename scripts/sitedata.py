@@ -148,7 +148,7 @@ def head_tracking_html():
     return f"""<!-- NYTKA ANALYTICS -->
 <script>
 window.dataLayer = window.dataLayer || [];
-/* GA4 e-commerce: nyTrack('add_to_cart', {{currency:'UAH', value:950, items:[{{item_id:'petg-blk', ...}}]}}) */
+/* GA4 e-commerce: nyTrack('add_to_cart', {{currency:'UAH', value:950, items:[{{item_id:'FL-PETG-BLK', ...}}]}}) */
 window.nyTrack = function(name, ecommerce){{
   try{{
     window.dataLayer.push({{ecommerce: null}});
